@@ -32,6 +32,8 @@ const HeroSection = () => {
     <section ref={ref} className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-foreground/90 via-foreground/70 to-background z-10" />
       <FloatingParticles count={30} className="z-20" />
+      <GradientBlob className="top-20 -right-20" size="lg" />
+      <GradientBlob className="bottom-20 -left-20" size="lg" colors={["hsl(var(--accent))", "hsl(var(--primary))", "hsl(var(--secondary))"]} />
       <motion.img
         style={{ scale }}
         initial={{ opacity: 0 }}
