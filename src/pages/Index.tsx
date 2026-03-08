@@ -13,6 +13,7 @@ import { demoSalon, demoServices, demoTransformations, demoReviews, demoInstagra
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead path="/" />
       <SiteHeader />
 
       {/* Hero */}
