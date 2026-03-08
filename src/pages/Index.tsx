@@ -7,11 +7,13 @@ import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import TestimonialCard from "@/components/TestimonialCard";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import SEOHead from "@/components/SEOHead";
 import { demoSalon, demoServices, demoTransformations, demoReviews, demoInstagramPosts } from "@/lib/demo-data";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead path="/" />
       <SiteHeader />
 
       {/* Hero */}

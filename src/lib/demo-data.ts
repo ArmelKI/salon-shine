@@ -161,6 +161,42 @@ export const demoReviews: Review[] = [
     avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face",
     date: "Il y a 3 semaines",
   },
+  {
+    id: "r5",
+    name: "Salimata B.",
+    rating: 5,
+    text: "Les cornrows sont incroyables ! Le motif est exactement ce que j'avais demandé. L'équipe est patiente et à l'écoute.",
+    service: "Tressage Cornrows",
+    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face",
+    date: "Il y a 1 mois",
+  },
+  {
+    id: "r6",
+    name: "Ousmane T.",
+    rating: 5,
+    text: "Je viens ici tous les mois pour ma coupe. Toujours impeccable. Le meilleur rapport qualité-prix de Ouaga.",
+    service: "Barbier Complet",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face",
+    date: "Il y a 1 mois",
+  },
+  {
+    id: "r7",
+    name: "Adja K.",
+    rating: 5,
+    text: "La coupe est moderne et me va parfaitement. Le brushing tient toute la journée. Merci !",
+    service: "Coupe Femme Moderne",
+    avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop&crop=face",
+    date: "Il y a 5 semaines",
+  },
+  {
+    id: "r8",
+    name: "Rasmané Z.",
+    rating: 4,
+    text: "Bon salon, ambiance agréable. La prise de RDV par WhatsApp est super pratique. Je reviendrai.",
+    service: "Coupe Femme Moderne",
+    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face",
+    date: "Il y a 2 mois",
+  },
 ];
 
 export const demoGalleryImages = [
