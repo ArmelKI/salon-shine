@@ -177,13 +177,12 @@ const Index = () => {
 
       {/* Avant/Après Hero */}
       <section className="py-20 bg-card relative overflow-hidden">
+        <GradientBlob className="top-10 right-10" />
         <div className="container px-4">
           <AnimatedSection className="text-center mb-12">
-            <TextReveal
-              text="Avant / Après ✨"
-              as="h2"
-              className="text-3xl md:text-5xl font-cinzel font-bold text-foreground mb-4"
-            />
+            <h2 className="text-3xl md:text-5xl font-cinzel font-bold text-foreground mb-4">
+              <SplitText text="Avant / Après ✨" animation="wave" />
+            </h2>
             <motion.p
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
