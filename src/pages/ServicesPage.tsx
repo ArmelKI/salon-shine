@@ -3,6 +3,9 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ServiceCard from "@/components/ServiceCard";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import TextReveal from "@/components/TextReveal";
+import PageTransition from "@/components/PageTransition";
+import MagneticButton from "@/components/MagneticButton";
 import AnimatedSection, { StaggerContainer, StaggerItem } from "@/components/AnimatedSection";
 import { demoSalon, demoServices } from "@/lib/demo-data";
 
@@ -10,17 +13,25 @@ const ServicesPage = () => {
   const tags = [...new Set(demoServices.flatMap((s) => s.tags))];
 
   return (
-    <div className="min-h-screen bg-background">
+    <PageTransition className="min-h-screen bg-background">
       <SiteHeader />
       <div className="pt-24 pb-20">
         <div className="container px-4">
           <AnimatedSection className="text-center mb-12">
-            <h1 className="text-4xl md:text-6xl font-cinzel font-bold text-foreground mb-4">
-              Nos Tarifs
-            </h1>
-            <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+            <TextReveal
+              text="Nos Tarifs"
+              as="h1"
+              className="text-4xl md:text-6xl font-cinzel font-bold text-foreground mb-4"
+            />
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+              className="text-muted-foreground text-lg max-w-xl mx-auto"
+            >
               Tous nos services avec prix transparents en XOF
-            </p>
+            </motion.p>
           </AnimatedSection>
 
           {/* Tags */}
@@ -28,10 +39,11 @@ const ServicesPage = () => {
             {tags.map((tag, i) => (
               <motion.span
                 key={tag}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.3 + i * 0.05 }}
-                className="px-4 py-2 rounded-full bg-muted text-muted-foreground text-sm font-medium capitalize"
+                initial={{ opacity: 0, scale: 0.8, y: 10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ delay: 0.3 + i * 0.05, type: "spring", stiffness: 200 }}
+                whileHover={{ scale: 1.1, y: -2 }}
+                className="px-4 py-2 rounded-full bg-muted text-muted-foreground text-sm font-medium capitalize cursor-default hover:bg-secondary/20 transition-colors"
               >
                 {tag}
               </motion.span>
@@ -61,7 +73,14 @@ const ServicesPage = () => {
                 </thead>
                 <tbody>
                   {demoServices.map((s, i) => (
-                    <tr key={s.id} className={i % 2 === 0 ? "bg-card" : "bg-muted/50"}>
+                    <motion.tr
+                      key={s.id}
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: i * 0.06 }}
+                      className={`${i % 2 === 0 ? "bg-card" : "bg-muted/50"} hover:bg-secondary/5 transition-colors`}
+                    >
                       <td className="p-4 font-medium text-foreground">{s.name}</td>
                       <td className="p-4 text-right font-bold text-gradient-gold">{s.price.toLocaleString()} XOF</td>
                       <td className="p-4 text-right text-muted-foreground">{s.duration_minutes}min</td>
@@ -72,7 +91,7 @@ const ServicesPage = () => {
                           ))}
                         </div>
                       </td>
-                    </tr>
+                    </motion.tr>
                   ))}
                 </tbody>
               </table>
@@ -80,18 +99,20 @@ const ServicesPage = () => {
           </AnimatedSection>
 
           <AnimatedSection delay={0.3} className="text-center mt-12">
-            <WhatsAppButton
-              phone={demoSalon.whatsapp}
-              message="Bonjour, je souhaite connaître vos disponibilités"
-              label="📲 Réserver un Service"
-              size="lg"
-              className="rounded-full px-8"
-            />
+            <MagneticButton className="inline-block">
+              <WhatsAppButton
+                phone={demoSalon.whatsapp}
+                message="Bonjour, je souhaite connaître vos disponibilités"
+                label="📲 Réserver un Service"
+                size="lg"
+                className="rounded-full px-8"
+              />
+            </MagneticButton>
           </AnimatedSection>
         </div>
       </div>
       <SiteFooter />
-    </div>
+    </PageTransition>
   );
 };
 

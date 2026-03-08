@@ -7,6 +7,9 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { Button } from "@/components/ui/button";
+import TextReveal from "@/components/TextReveal";
+import PageTransition from "@/components/PageTransition";
+import MagneticButton from "@/components/MagneticButton";
 import AnimatedSection from "@/components/AnimatedSection";
 import { demoSalon, demoServices } from "@/lib/demo-data";
 import { Service } from "@/lib/types";
@@ -38,17 +41,25 @@ const RdvPage = () => {
     : "Bonjour, je souhaite prendre RDV";
 
   return (
-    <div className="min-h-screen bg-background">
+    <PageTransition className="min-h-screen bg-background">
       <SiteHeader />
       <div className="pt-24 pb-20">
         <div className="container px-4 max-w-4xl">
           <AnimatedSection className="text-center mb-12">
-            <h1 className="text-4xl md:text-6xl font-cinzel font-bold text-foreground mb-4">
-              Prendre Rendez-vous
-            </h1>
-            <p className="text-muted-foreground text-lg">
+            <TextReveal
+              text="Prendre Rendez-vous"
+              as="h1"
+              className="text-4xl md:text-6xl font-cinzel font-bold text-foreground mb-4"
+            />
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4 }}
+              className="text-muted-foreground text-lg"
+            >
               3 étapes simples pour réserver votre créneau
-            </p>
+            </motion.p>
           </AnimatedSection>
 
           {/* Steps indicator */}
@@ -82,17 +93,9 @@ const RdvPage = () => {
           </AnimatedSection>
 
           <AnimatePresence mode="wait">
-            {/* Step 1: Choose Service */}
+            {/* Step 1 */}
             {step === 1 && (
-              <motion.div
-                key="step1"
-                variants={stepVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.35, ease: "easeOut" }}
-                className="space-y-4"
-              >
+              <motion.div key="step1" variants={stepVariants} initial="enter" animate="center" exit="exit" transition={{ duration: 0.35, ease: "easeOut" }} className="space-y-4">
                 <h2 className="text-xl font-cinzel font-bold text-foreground mb-4">Choisissez votre service</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {demoServices.map((service, i) => (
@@ -102,10 +105,7 @@ const RdvPage = () => {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: i * 0.08 }}
                       whileHover={{ y: -4, boxShadow: "0 8px 32px -8px hsl(51 100% 50% / 0.3)" }}
-                      onClick={() => {
-                        setSelectedService(service);
-                        setStep(2);
-                      }}
+                      onClick={() => { setSelectedService(service); setStep(2); }}
                       className={`text-left bg-card rounded-lg border-2 p-5 shadow-card transition-colors ${
                         selectedService?.id === service.id ? "border-secondary" : "border-border"
                       }`}
@@ -129,28 +129,15 @@ const RdvPage = () => {
               </motion.div>
             )}
 
-            {/* Step 2: Choose Date & Time */}
+            {/* Step 2 */}
             {step === 2 && selectedService && (
-              <motion.div
-                key="step2"
-                variants={stepVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.35, ease: "easeOut" }}
-                className="space-y-6"
-              >
+              <motion.div key="step2" variants={stepVariants} initial="enter" animate="center" exit="exit" transition={{ duration: 0.35, ease: "easeOut" }} className="space-y-6">
                 <div className="flex items-center justify-between">
                   <h2 className="text-xl font-cinzel font-bold text-foreground">Choisissez la date et l'heure</h2>
                   <Button variant="ghost" onClick={() => setStep(1)} className="text-sm">← Changer service</Button>
                 </div>
 
-                {/* Selected service summary */}
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="bg-card rounded-lg border border-secondary/30 p-4 flex items-center gap-4"
-                >
+                <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-card rounded-lg border border-secondary/30 p-4 flex items-center gap-4">
                   <img src={selectedService.image_url} alt={selectedService.name} className="w-12 h-12 rounded-lg object-cover" />
                   <div>
                     <p className="font-cinzel font-bold text-foreground text-sm">{selectedService.name}</p>
@@ -158,15 +145,11 @@ const RdvPage = () => {
                   </div>
                 </motion.div>
 
-                {/* Date picker */}
                 <div>
                   <p className="text-sm font-semibold text-foreground mb-3">📅 Date</p>
                   <div className="flex gap-2 overflow-x-auto pb-2 -mx-2 px-2">
                     {dates.map((date, i) => {
                       const isSelected = selectedDate && format(date, "yyyy-MM-dd") === format(selectedDate, "yyyy-MM-dd");
-                      const dayName = format(date, "EEE", { locale: fr });
-                      const dayNum = format(date, "d");
-                      const monthName = format(date, "MMM", { locale: fr });
                       return (
                         <motion.button
                           key={date.toISOString()}
@@ -177,50 +160,36 @@ const RdvPage = () => {
                           whileTap={{ scale: 0.95 }}
                           onClick={() => { setSelectedDate(date); setSelectedTime(null); }}
                           className={`flex-shrink-0 w-16 py-3 rounded-lg text-center transition-all ${
-                            isSelected
-                              ? "gradient-gold text-primary-foreground shadow-gold"
-                              : "bg-card border border-border hover:border-secondary"
+                            isSelected ? "gradient-gold text-primary-foreground shadow-gold" : "bg-card border border-border hover:border-secondary"
                           }`}
                         >
-                          <p className="text-xs font-medium capitalize">{dayName}</p>
-                          <p className="text-lg font-bold">{dayNum}</p>
-                          <p className="text-xs capitalize">{monthName}</p>
+                          <p className="text-xs font-medium capitalize">{format(date, "EEE", { locale: fr })}</p>
+                          <p className="text-lg font-bold">{format(date, "d")}</p>
+                          <p className="text-xs capitalize">{format(date, "MMM", { locale: fr })}</p>
                         </motion.button>
                       );
                     })}
                   </div>
                 </div>
 
-                {/* Time slots */}
                 <AnimatePresence>
                   {selectedDate && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.3 }}
-                    >
+                    <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3 }}>
                       <p className="text-sm font-semibold text-foreground mb-3">🕐 Heure</p>
                       <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-7 gap-2">
                         {timeSlots.map((time, i) => {
                           const isSelected = selectedTime === time;
-                          const isUnavailable = Math.random() > 0.8 && !isSelected;
                           return (
                             <motion.button
                               key={time}
                               initial={{ opacity: 0, scale: 0.9 }}
                               animate={{ opacity: 1, scale: 1 }}
                               transition={{ delay: i * 0.02 }}
-                              whileHover={!isUnavailable ? { scale: 1.08 } : {}}
-                              whileTap={!isUnavailable ? { scale: 0.95 } : {}}
-                              disabled={isUnavailable}
+                              whileHover={{ scale: 1.08 }}
+                              whileTap={{ scale: 0.95 }}
                               onClick={() => setSelectedTime(time)}
                               className={`py-2.5 rounded-lg text-sm font-medium transition-all ${
-                                isSelected
-                                  ? "gradient-gold text-primary-foreground shadow-gold"
-                                  : isUnavailable
-                                  ? "bg-muted text-muted-foreground/40 cursor-not-allowed line-through"
-                                  : "bg-card border border-border hover:border-secondary"
+                                isSelected ? "gradient-gold text-primary-foreground shadow-gold" : "bg-card border border-border hover:border-secondary"
                               }`}
                             >
                               {time}
@@ -233,30 +202,20 @@ const RdvPage = () => {
                 </AnimatePresence>
 
                 {selectedDate && selectedTime && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="text-center pt-4"
-                  >
-                    <Button variant="gold" size="lg" className="rounded-full px-10 text-lg" onClick={() => setStep(3)}>
-                      Continuer →
-                    </Button>
+                  <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="text-center pt-4">
+                    <MagneticButton className="inline-block">
+                      <Button variant="gold" size="lg" className="rounded-full px-10 text-lg" onClick={() => setStep(3)}>
+                        Continuer →
+                      </Button>
+                    </MagneticButton>
                   </motion.div>
                 )}
               </motion.div>
             )}
 
-            {/* Step 3: Confirm */}
+            {/* Step 3 */}
             {step === 3 && selectedService && selectedDate && selectedTime && (
-              <motion.div
-                key="step3"
-                variants={stepVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.35, ease: "easeOut" }}
-                className="space-y-6"
-              >
+              <motion.div key="step3" variants={stepVariants} initial="enter" animate="center" exit="exit" transition={{ duration: 0.35, ease: "easeOut" }} className="space-y-6">
                 <h2 className="text-xl font-cinzel font-bold text-foreground text-center">Confirmez votre rendez-vous</h2>
 
                 <motion.div
@@ -271,25 +230,38 @@ const RdvPage = () => {
                       { label: "Date", value: format(selectedDate, "EEEE d MMMM yyyy", { locale: fr }), capitalize: true },
                       { label: "Heure", value: selectedTime },
                       { label: "Durée", value: `${selectedService.duration_minutes} min` },
-                    ].map((item) => (
-                      <div key={item.label} className="flex items-center justify-between py-3 border-b border-border">
+                    ].map((item, i) => (
+                      <motion.div
+                        key={item.label}
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.2 + i * 0.08 }}
+                        className="flex items-center justify-between py-3 border-b border-border"
+                      >
                         <span className="text-muted-foreground">{item.label}</span>
                         <span className={`font-bold text-foreground ${item.capitalize ? "capitalize" : ""}`}>{item.value}</span>
-                      </div>
+                      </motion.div>
                     ))}
-                    <div className="flex items-center justify-between py-3">
+                    <motion.div
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.55 }}
+                      className="flex items-center justify-between py-3"
+                    >
                       <span className="text-muted-foreground">Prix</span>
                       <span className="font-bold text-gradient-gold text-xl">{selectedService.price.toLocaleString()} XOF</span>
-                    </div>
+                    </motion.div>
                   </div>
 
-                  <WhatsAppButton
-                    phone={demoSalon.whatsapp}
-                    message={whatsappMessage}
-                    label="📲 Confirmer par WhatsApp"
-                    size="lg"
-                    className="w-full text-lg py-6 rounded-full"
-                  />
+                  <MagneticButton>
+                    <WhatsAppButton
+                      phone={demoSalon.whatsapp}
+                      message={whatsappMessage}
+                      label="📲 Confirmer par WhatsApp"
+                      size="lg"
+                      className="w-full text-lg py-6 rounded-full"
+                    />
+                  </MagneticButton>
 
                   <p className="text-xs text-center text-muted-foreground">
                     Votre RDV sera confirmé dès réception de notre réponse WhatsApp
@@ -303,26 +275,23 @@ const RdvPage = () => {
             )}
           </AnimatePresence>
 
-          {/* Info pratique */}
           <AnimatedSection delay={0.2} className="mt-16">
             <div className="bg-card rounded-lg border border-border p-8 shadow-card">
               <h2 className="text-2xl font-cinzel font-bold text-foreground mb-6">Informations Pratiques</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-4">
-                  <div className="flex items-start gap-3">
-                    <Calendar className="h-5 w-5 text-secondary mt-0.5" />
-                    <div>
-                      <p className="font-semibold text-foreground">Horaires d'ouverture</p>
-                      <p className="text-muted-foreground text-sm">{demoSalon.horaires}</p>
+                  {[
+                    { icon: Calendar, title: "Horaires d'ouverture", text: demoSalon.horaires },
+                    { icon: Phone, title: "Téléphone", text: demoSalon.phone },
+                  ].map((item) => (
+                    <div key={item.title} className="flex items-start gap-3">
+                      <item.icon className="h-5 w-5 text-secondary mt-0.5" />
+                      <div>
+                        <p className="font-semibold text-foreground">{item.title}</p>
+                        <p className="text-muted-foreground text-sm">{item.text}</p>
+                      </div>
                     </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Phone className="h-5 w-5 text-secondary mt-0.5" />
-                    <div>
-                      <p className="font-semibold text-foreground">Téléphone</p>
-                      <p className="text-muted-foreground text-sm">{demoSalon.phone}</p>
-                    </div>
-                  </div>
+                  ))}
                 </div>
                 <div className="flex items-start gap-3">
                   <MapPin className="h-5 w-5 text-secondary mt-0.5" />
@@ -341,7 +310,7 @@ const RdvPage = () => {
         </div>
       </div>
       <SiteFooter />
-    </div>
+    </PageTransition>
   );
 };
 
