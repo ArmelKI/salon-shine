@@ -1,4 +1,4 @@
-import { Clock } from "lucide-react";
+import { Clock, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { Service } from "@/lib/types";
 
@@ -10,18 +10,29 @@ interface ServiceCardProps {
 const ServiceCard = ({ service, onBook }: ServiceCardProps) => {
   return (
     <motion.div
-      whileHover={{ y: -6, boxShadow: "0 8px 32px -8px hsl(51 100% 50% / 0.4)" }}
-      transition={{ duration: 0.3 }}
+      whileHover={{ y: -8, boxShadow: "0 12px 40px -8px hsl(51 100% 50% / 0.4)" }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
       className="group relative overflow-hidden rounded-lg border border-border bg-card shadow-card"
     >
-      <div className="aspect-square overflow-hidden">
-        <img
+      <div className="aspect-square overflow-hidden relative">
+        <motion.img
           src={service.image_url}
           alt={service.name}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+          className="h-full w-full object-cover"
+          whileHover={{ scale: 1.12 }}
+          transition={{ duration: 0.6 }}
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileHover={{ opacity: 1, y: 0 }}
+          className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300"
+        >
+          <span className="inline-flex items-center gap-1 text-background text-sm font-semibold">
+            Réserver <ArrowRight className="h-4 w-4" />
+          </span>
+        </motion.div>
       </div>
       <div className="p-5">
         <div className="flex items-start justify-between gap-2 mb-2">
