@@ -1,0 +1,54 @@
+import { Clock, Scissors } from "lucide-react";
+import { Service } from "@/lib/types";
+
+interface ServiceCardProps {
+  service: Service;
+  onBook?: (service: Service) => void;
+}
+
+const ServiceCard = ({ service, onBook }: ServiceCardProps) => {
+  return (
+    <div className="group relative overflow-hidden rounded-lg border border-border bg-card shadow-card transition-all duration-300 hover:shadow-gold hover:-translate-y-1">
+      <div className="aspect-square overflow-hidden">
+        <img
+          src={service.image_url}
+          alt={service.name}
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      </div>
+      <div className="p-5">
+        <div className="flex items-start justify-between gap-2 mb-2">
+          <h3 className="font-cinzel text-lg font-bold text-foreground leading-tight">
+            {service.name}
+          </h3>
+          <span className="text-gradient-gold font-cinzel font-bold text-lg whitespace-nowrap">
+            {service.price.toLocaleString()} XOF
+          </span>
+        </div>
+        <p className="text-muted-foreground text-sm mb-3 line-clamp-2">
+          {service.description}
+        </p>
+        <div className="flex items-center justify-between">
+          <span className="flex items-center gap-1 text-muted-foreground text-sm">
+            <Clock className="h-4 w-4" />
+            {service.duration_minutes}min
+          </span>
+          <div className="flex gap-1">
+            {service.tags.slice(0, 2).map((tag) => (
+              <span
+                key={tag}
+                className="px-2 py-0.5 rounded-full bg-secondary/20 text-secondary-foreground text-xs font-medium"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ServiceCard;
