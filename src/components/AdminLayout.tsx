@@ -1,10 +1,11 @@
 import { Link, useLocation, Outlet } from "react-router-dom";
-import { LayoutDashboard, Scissors, ImageIcon, Calendar, Palette, ArrowLeft } from "lucide-react";
+import { LayoutDashboard, Scissors, ImageIcon, Calendar, Palette, ArrowLeft, Camera } from "lucide-react";
 
 const adminLinks = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/services", label: "Services", icon: Scissors },
   { href: "/admin/avant-apres", label: "Avant/Après", icon: ImageIcon },
+  { href: "/admin/galerie", label: "Galerie", icon: Camera },
   { href: "/admin/rdv", label: "RDV & Contact", icon: Calendar },
   { href: "/admin/design", label: "Design", icon: Palette },
 ];

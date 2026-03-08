@@ -8,11 +8,13 @@ import ServicesPage from "./pages/ServicesPage";
 import AvantApresPage from "./pages/AvantApresPage";
 import GalleryPage from "./pages/GalleryPage";
 import RdvPage from "./pages/RdvPage";
+import AvisPage from "./pages/AvisPage";
 import ContactPage from "./pages/ContactPage";
 import AdminLayout from "./components/AdminLayout";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminServices from "./pages/admin/AdminServices";
 import AdminAvantApres from "./pages/admin/AdminAvantApres";
+import AdminGallery from "./pages/admin/AdminGallery";
 import AdminRdv from "./pages/admin/AdminRdv";
 import AdminDesign from "./pages/admin/AdminDesign";
 import NotFound from "./pages/NotFound";
@@ -31,11 +33,13 @@ const App = () => (
           <Route path="/avant-apres" element={<AvantApresPage />} />
           <Route path="/galerie" element={<GalleryPage />} />
           <Route path="/rdv" element={<RdvPage />} />
+          <Route path="/avis" element={<AvisPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminDashboard />} />
             <Route path="services" element={<AdminServices />} />
             <Route path="avant-apres" element={<AdminAvantApres />} />
+            <Route path="galerie" element={<AdminGallery />} />
             <Route path="rdv" element={<AdminRdv />} />
             <Route path="design" element={<AdminDesign />} />
           </Route>

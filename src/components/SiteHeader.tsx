@@ -13,6 +13,7 @@ const SiteHeader = () => {
     { href: "/services", label: "Tarifs" },
     { href: "/avant-apres", label: "Avant/Après" },
     { href: "/galerie", label: "Galerie" },
+    { href: "/avis", label: "Avis" },
     { href: "/rdv", label: "RDV" },
     { href: "/contact", label: "Contact" },
   ];
@@ -28,7 +29,7 @@ const SiteHeader = () => {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden md:flex items-center gap-5">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -59,7 +60,9 @@ const SiteHeader = () => {
               key={link.href}
               to={link.href}
               onClick={() => setOpen(false)}
-              className="block py-3 text-foreground font-medium border-b border-border/50"
+              className={`block py-3 font-medium border-b border-border/50 ${
+                location.pathname === link.href ? "text-primary" : "text-foreground"
+              }`}
             >
               {link.label}
             </Link>
