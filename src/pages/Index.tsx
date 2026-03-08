@@ -154,7 +154,7 @@ const Index = () => {
       <HeroSection />
 
       {/* Stats Band */}
-      <section className="py-8 gradient-gold relative overflow-hidden">
+      <section className="py-8 gradient-animated relative overflow-hidden">
         <FloatingParticles count={10} />
         <div className="container">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
