@@ -17,6 +17,8 @@ import CounterAnimation from "@/components/CounterAnimation";
 import MagneticButton from "@/components/MagneticButton";
 import PageTransition from "@/components/PageTransition";
 import AnimatedSection, { StaggerContainer, StaggerItem } from "@/components/AnimatedSection";
+import GradientBlob from "@/components/GradientBlob";
+import SplitText from "@/components/SplitText";
 import { demoSalon, demoServices, demoTransformations, demoReviews, demoInstagramPosts } from "@/lib/demo-data";
 
 const HeroSection = () => {
