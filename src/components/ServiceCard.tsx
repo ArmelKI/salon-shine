@@ -1,4 +1,5 @@
-import { Clock, Scissors } from "lucide-react";
+import { Clock } from "lucide-react";
+import { motion } from "framer-motion";
 import { Service } from "@/lib/types";
 
 interface ServiceCardProps {
@@ -8,7 +9,11 @@ interface ServiceCardProps {
 
 const ServiceCard = ({ service, onBook }: ServiceCardProps) => {
   return (
-    <div className="group relative overflow-hidden rounded-lg border border-border bg-card shadow-card transition-all duration-300 hover:shadow-gold hover:-translate-y-1">
+    <motion.div
+      whileHover={{ y: -6, boxShadow: "0 8px 32px -8px hsl(51 100% 50% / 0.4)" }}
+      transition={{ duration: 0.3 }}
+      className="group relative overflow-hidden rounded-lg border border-border bg-card shadow-card"
+    >
       <div className="aspect-square overflow-hidden">
         <img
           src={service.image_url}
@@ -47,7 +52,7 @@ const ServiceCard = ({ service, onBook }: ServiceCardProps) => {
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
