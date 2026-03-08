@@ -17,6 +17,8 @@ import CounterAnimation from "@/components/CounterAnimation";
 import MagneticButton from "@/components/MagneticButton";
 import PageTransition from "@/components/PageTransition";
 import AnimatedSection, { StaggerContainer, StaggerItem } from "@/components/AnimatedSection";
+import GradientBlob from "@/components/GradientBlob";
+import SplitText from "@/components/SplitText";
 import { demoSalon, demoServices, demoTransformations, demoReviews, demoInstagramPosts } from "@/lib/demo-data";
 
 const HeroSection = () => {
@@ -30,6 +32,8 @@ const HeroSection = () => {
     <section ref={ref} className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-foreground/90 via-foreground/70 to-background z-10" />
       <FloatingParticles count={30} className="z-20" />
+      <GradientBlob className="top-20 -right-20" size="lg" />
+      <GradientBlob className="bottom-20 -left-20" size="lg" colors={["hsl(var(--accent))", "hsl(var(--primary))", "hsl(var(--secondary))"]} />
       <motion.img
         style={{ scale }}
         initial={{ opacity: 0 }}
@@ -150,7 +154,7 @@ const Index = () => {
       <HeroSection />
 
       {/* Stats Band */}
-      <section className="py-8 gradient-gold relative overflow-hidden">
+      <section className="py-8 gradient-animated relative overflow-hidden">
         <FloatingParticles count={10} />
         <div className="container">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -173,13 +177,12 @@ const Index = () => {
 
       {/* Avant/Après Hero */}
       <section className="py-20 bg-card relative overflow-hidden">
+        <GradientBlob className="top-10 right-10" />
         <div className="container px-4">
           <AnimatedSection className="text-center mb-12">
-            <TextReveal
-              text="Avant / Après ✨"
-              as="h2"
-              className="text-3xl md:text-5xl font-cinzel font-bold text-foreground mb-4"
-            />
+            <h2 className="text-3xl md:text-5xl font-cinzel font-bold text-foreground mb-4">
+              <SplitText text="Avant / Après ✨" animation="wave" />
+            </h2>
             <motion.p
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
@@ -208,14 +211,13 @@ const Index = () => {
       </section>
 
       {/* Services Populaires */}
-      <section id="tarifs" className="py-20 bg-background relative">
-        <div className="container px-4">
+      <section id="tarifs" className="py-20 bg-background relative overflow-hidden">
+        <GradientBlob className="-bottom-40 left-1/2" size="lg" />
+        <div className="container px-4 relative z-10">
           <AnimatedSection className="text-center mb-12">
-            <TextReveal
-              text="Nos Services"
-              as="h2"
-              className="text-3xl md:text-5xl font-cinzel font-bold text-foreground mb-4"
-            />
+            <h2 className="text-3xl md:text-5xl font-cinzel font-bold text-foreground mb-4">
+              <SplitText text="Nos Services" animation="bounce" />
+            </h2>
             <motion.p
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
@@ -355,8 +357,10 @@ const Index = () => {
       </section>
 
       {/* CTA Final */}
-      <section className="py-20 gradient-gold text-center overflow-hidden relative">
+      <section className="py-20 gradient-animated text-center overflow-hidden relative">
         <FloatingParticles count={15} />
+        <GradientBlob className="top-0 left-0" size="lg" />
+        <GradientBlob className="bottom-0 right-0" size="lg" />
         <AnimatedSection variant="scaleIn">
           <div className="container px-4 relative z-10">
             <TextReveal

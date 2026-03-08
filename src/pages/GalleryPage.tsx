@@ -6,6 +6,8 @@ import SiteFooter from "@/components/SiteFooter";
 import TextReveal from "@/components/TextReveal";
 import PageTransition from "@/components/PageTransition";
 import AnimatedSection, { StaggerContainer, StaggerItem } from "@/components/AnimatedSection";
+import GradientBlob from "@/components/GradientBlob";
+import SplitText from "@/components/SplitText";
 import { demoGalleryImages } from "@/lib/demo-data";
 
 const GalleryPage = () => {
@@ -14,14 +16,13 @@ const GalleryPage = () => {
   return (
     <PageTransition className="min-h-screen bg-background">
       <SiteHeader />
-      <div className="pt-24 pb-20">
-        <div className="container px-4">
+      <div className="pt-24 pb-20 relative overflow-hidden">
+        <GradientBlob className="top-1/4 -right-20" size="lg" />
+        <div className="container px-4 relative z-10">
           <AnimatedSection className="text-center mb-12">
-            <TextReveal
-              text="Notre Galerie"
-              as="h1"
-              className="text-4xl md:text-6xl font-cinzel font-bold text-foreground mb-4"
-            />
+            <h1 className="text-4xl md:text-6xl font-cinzel font-bold text-foreground mb-4">
+              <SplitText text="Notre Galerie" animation="fadeUp" />
+            </h1>
             <motion.p
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}

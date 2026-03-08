@@ -193,16 +193,66 @@ fontFamily: {
 | `AnimatedSection` | Wrapper d'animation scroll (fadeUp, fadeIn, scaleIn, slideLeft, slideRight) |
 | `StaggerContainer` + `StaggerItem` | Grille animée avec effet cascade |
 | `BeforeAfterSlider` | Slider avant/après avec drag |
-| `ServiceCard` | Carte service avec hover animé |
+| `ServiceCard` | Carte service avec hover animé + effet 3D tilt |
 | `TestimonialCard` | Carte avis client |
 | `WhatsAppButton` | Bouton CTA WhatsApp |
 | `SEOHead` | Meta tags + JSON-LD automatique |
-| `SiteHeader` | Header fixe avec nav animée |
+| `SiteHeader` | Header fixe avec nav animée + smart hide on scroll |
 | `SiteFooter` | Footer avec infos salon |
+| `CustomCursor` | Curseur personnalisé animé (desktop uniquement) |
+| `TiltCard` | Effet 3D tilt sur cartes au hover |
+| `GradientBlob` | Blobs animés morphing en arrière-plan |
+| `SplitText` | Animation de texte lettre par lettre |
+| `AnimatedBackground` | Fond animé avec shapes morphing |
+| `PageTransition` | Transitions fluides entre pages |
 
 ---
 
-## 7. SEO
+## 7. ANIMATIONS
+
+Le template utilise **Framer Motion** pour toutes les animations :
+
+### Animations de base
+- **fadeUp** : Entrée par le bas avec fade
+- **fadeIn** : Simple fade
+- **scaleIn** : Zoom avec fade
+- **slideLeft/slideRight** : Entrée latérale
+
+### Animations avancées
+- **Curseur personnalisé** : Curseur animé qui suit la souris (desktop)
+- **3D Tilt** : Cartes qui suivent le mouvement de la souris
+- **Gradient animé** : Dégradés qui changent de couleur en boucle
+- **Morphing blobs** : Formes organiques animées en arrière-plan
+- **Split text** : Texte qui s'anime lettre par lettre
+- **Scroll reveals** : Éléments qui apparaissent au scroll
+- **Magnetic buttons** : Boutons qui suivent la souris
+- **Smart header** : Header qui se cache au scroll down, réapparaît au scroll up
+
+### Usage dans les pages
+```tsx
+import AnimatedSection from "@/components/AnimatedSection";
+import TiltCard from "@/components/TiltCard";
+import SplitText from "@/components/SplitText";
+
+// Animation simple
+<AnimatedSection variant="fadeUp" delay={0.2}>
+  <h2>Mon titre</h2>
+</AnimatedSection>
+
+// Carte 3D tilt
+<TiltCard tiltAmount={10}>
+  <div className="card-content">...</div>
+</TiltCard>
+
+// Texte animé
+<h1>
+  <SplitText text="Bienvenue" animation="wave" />
+</h1>
+```
+
+---
+
+## 8. SEO
 
 Le composant `SEOHead` génère automatiquement :
 - `<title>` et `<meta description>` par page
@@ -213,7 +263,7 @@ Modifier les textes SEO dans `src/components/SEOHead.tsx`.
 
 ---
 
-## 8. DÉPLOIEMENT
+## 9. DÉPLOIEMENT
 
 ### Option A : Vercel / Netlify
 ```bash
@@ -233,7 +283,7 @@ Cliquer sur "Publish" dans l'interface Lovable.
 
 ---
 
-## 9. POUR ALLER PLUS LOIN
+## 10. POUR ALLER PLUS LOIN
 
 ### Base de données
 Pour persister les données (au lieu du state local) :
@@ -254,7 +304,7 @@ Pour persister les données (au lieu du state local) :
 
 ---
 
-## 10. TYPES (src/lib/types.ts)
+## 11. TYPES (src/lib/types.ts)
 
 ```ts
 interface Salon {
@@ -294,7 +344,7 @@ interface Transformation {
 
 ---
 
-## 11. CHECKLIST NOUVEAU CLIENT
+## 12. CHECKLIST NOUVEAU CLIENT
 
 - [ ] Cloner le repo
 - [ ] Modifier `demoSalon` dans `demo-data.ts` (nom, téléphone, WhatsApp, horaires)
@@ -307,8 +357,33 @@ interface Transformation {
 - [ ] Remplacer le favicon
 - [ ] Mettre à jour les textes SEO dans `SEOHead.tsx`
 - [ ] Tester sur mobile
+- [ ] Tester toutes les animations (scroll, hover, transitions)
 - [ ] Déployer
 
 ---
 
-*Template par Axiane Agency — CoiffureBF*
+## 13. PERFORMANCES & OPTIMISATIONS
+
+### Animations
+- Les animations sont optimisées avec `framer-motion`
+- Le curseur personnalisé est désactivé sur mobile
+- Les blobs utilisent `transform` pour de meilleures performances
+- `viewport={{ once: true }}` évite les re-renders inutiles
+
+### Images
+- Lazy loading activé sur toutes les images
+- Format WebP recommandé pour les photos
+- Tailles recommandées :
+  - Hero : 1920x1080
+  - Services : 400x400
+  - Galerie : max 1200px de large
+  - Avatars : 100x100
+
+### Bundle
+- Code splitting automatique par route
+- Composants chargés de manière asynchrone
+- CSS inline pour le critical path
+
+---
+
+*Template par Axiane Agency — CoiffureBF v2.0*
