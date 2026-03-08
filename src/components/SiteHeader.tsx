@@ -12,7 +12,9 @@ const SiteHeader = () => {
     { href: "/", label: "Accueil" },
     { href: "/services", label: "Tarifs" },
     { href: "/avant-apres", label: "Avant/Après" },
+    { href: "/galerie", label: "Galerie" },
     { href: "/rdv", label: "RDV" },
+    { href: "/contact", label: "Contact" },
   ];
 
   return (
