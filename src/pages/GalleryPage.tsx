@@ -6,6 +6,8 @@ import SiteFooter from "@/components/SiteFooter";
 import TextReveal from "@/components/TextReveal";
 import PageTransition from "@/components/PageTransition";
 import AnimatedSection, { StaggerContainer, StaggerItem } from "@/components/AnimatedSection";
+import GradientBlob from "@/components/GradientBlob";
+import SplitText from "@/components/SplitText";
 import { demoGalleryImages } from "@/lib/demo-data";
 
 const GalleryPage = () => {
