@@ -64,7 +64,8 @@ const ServiceCard = ({ service, onBook }: ServiceCardProps) => {
           </div>
         </div>
       </div>
-    </motion.div>
+      </motion.div>
+    </TiltCard>
   );
 };
 

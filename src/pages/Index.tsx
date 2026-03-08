@@ -357,8 +357,10 @@ const Index = () => {
       </section>
 
       {/* CTA Final */}
-      <section className="py-20 gradient-gold text-center overflow-hidden relative">
+      <section className="py-20 gradient-animated text-center overflow-hidden relative">
         <FloatingParticles count={15} />
+        <GradientBlob className="top-0 left-0" size="lg" />
+        <GradientBlob className="bottom-0 right-0" size="lg" />
         <AnimatedSection variant="scaleIn">
           <div className="container px-4 relative z-10">
             <TextReveal

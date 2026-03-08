@@ -28,6 +28,8 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      <CustomCursor />
+      <AnimatedBackground />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
