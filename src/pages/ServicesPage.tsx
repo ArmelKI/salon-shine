@@ -1,7 +1,9 @@
+import { motion } from "framer-motion";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ServiceCard from "@/components/ServiceCard";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import AnimatedSection, { StaggerContainer, StaggerItem } from "@/components/AnimatedSection";
 import { demoSalon, demoServices } from "@/lib/demo-data";
 
 const ServicesPage = () => {
@@ -12,32 +14,40 @@ const ServicesPage = () => {
       <SiteHeader />
       <div className="pt-24 pb-20">
         <div className="container px-4">
-          <div className="text-center mb-12">
+          <AnimatedSection className="text-center mb-12">
             <h1 className="text-4xl md:text-6xl font-cinzel font-bold text-foreground mb-4">
               Nos Tarifs
             </h1>
             <p className="text-muted-foreground text-lg max-w-xl mx-auto">
               Tous nos services avec prix transparents en XOF
             </p>
-          </div>
+          </AnimatedSection>
 
           {/* Tags */}
-          <div className="flex flex-wrap justify-center gap-2 mb-10">
-            {tags.map((tag) => (
-              <span key={tag} className="px-4 py-2 rounded-full bg-muted text-muted-foreground text-sm font-medium capitalize">
+          <AnimatedSection delay={0.2} className="flex flex-wrap justify-center gap-2 mb-10">
+            {tags.map((tag, i) => (
+              <motion.span
+                key={tag}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.3 + i * 0.05 }}
+                className="px-4 py-2 rounded-full bg-muted text-muted-foreground text-sm font-medium capitalize"
+              >
                 {tag}
-              </span>
+              </motion.span>
             ))}
-          </div>
+          </AnimatedSection>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {demoServices.map((service) => (
-              <ServiceCard key={service.id} service={service} />
+              <StaggerItem key={service.id}>
+                <ServiceCard service={service} />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
 
           {/* Table */}
-          <div className="max-w-3xl mx-auto mt-16">
+          <AnimatedSection delay={0.2} className="max-w-3xl mx-auto mt-16">
             <h2 className="text-2xl font-cinzel font-bold text-center mb-6">Grille Tarifaire Complète</h2>
             <div className="overflow-hidden rounded-lg border border-border">
               <table className="w-full">
@@ -67,9 +77,9 @@ const ServicesPage = () => {
                 </tbody>
               </table>
             </div>
-          </div>
+          </AnimatedSection>
 
-          <div className="text-center mt-12">
+          <AnimatedSection delay={0.3} className="text-center mt-12">
             <WhatsAppButton
               phone={demoSalon.whatsapp}
               message="Bonjour, je souhaite connaître vos disponibilités"
@@ -77,7 +87,7 @@ const ServicesPage = () => {
               size="lg"
               className="rounded-full px-8"
             />
-          </div>
+          </AnimatedSection>
         </div>
       </div>
       <SiteFooter />

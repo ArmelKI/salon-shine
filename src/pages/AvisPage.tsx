@@ -3,17 +3,20 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import TestimonialCard from "@/components/TestimonialCard";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import AnimatedSection, { StaggerContainer, StaggerItem } from "@/components/AnimatedSection";
 import { demoSalon, demoReviews } from "@/lib/demo-data";
 
 const AvisPage = () => {
-  const avgRating = (demoReviews.reduce((acc, r) => acc + r.rating, 0) / demoReviews.length).toFixed(1);
+  const avgRating = demoReviews.length
+    ? (demoReviews.reduce((acc, r) => acc + r.rating, 0) / demoReviews.length).toFixed(1)
+    : "0";
 
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
       <div className="pt-24 pb-20">
         <div className="container px-4">
-          <div className="text-center mb-12">
+          <AnimatedSection className="text-center mb-12">
             <h1 className="text-4xl md:text-6xl font-cinzel font-bold text-foreground mb-4">
               Avis <span className="text-gradient-gold">Clients</span>
             </h1>
@@ -31,16 +34,18 @@ const AvisPage = () => {
               <span className="text-2xl font-cinzel font-bold text-foreground">{avgRating}</span>
               <span className="text-muted-foreground text-sm">/ 5 ({demoReviews.length} avis)</span>
             </div>
-          </div>
+          </AnimatedSection>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {demoReviews.map((review) => (
-              <TestimonialCard key={review.id} review={review} />
+              <StaggerItem key={review.id}>
+                <TestimonialCard review={review} />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
 
           {/* CTA */}
-          <div className="text-center mt-16">
+          <AnimatedSection delay={0.3} className="text-center mt-16">
             <p className="text-lg font-cinzel font-bold text-foreground mb-4">Vous aussi, vivez l'expérience !</p>
             <WhatsAppButton
               phone={demoSalon.whatsapp}
@@ -49,7 +54,7 @@ const AvisPage = () => {
               size="lg"
               className="rounded-full px-10"
             />
-          </div>
+          </AnimatedSection>
         </div>
       </div>
       <SiteFooter />
