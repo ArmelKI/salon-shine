@@ -1,6 +1,7 @@
 import { Clock, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { Service } from "@/lib/types";
+import TiltCard from "./TiltCard";
 
 interface ServiceCardProps {
   service: Service;
