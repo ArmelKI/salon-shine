@@ -1,12 +1,13 @@
-import { Scissors, Star, Clock, Phone } from "lucide-react";
+import { Scissors, Star, Clock, Phone, Instagram, Heart } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import ServiceCard from "@/components/ServiceCard";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
+import TestimonialCard from "@/components/TestimonialCard";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { demoSalon, demoServices, demoTransformations } from "@/lib/demo-data";
+import { demoSalon, demoServices, demoTransformations, demoReviews, demoInstagramPosts } from "@/lib/demo-data";
 
 const Index = () => {
   return (
@@ -124,6 +125,69 @@ const Index = () => {
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-20 bg-background">
+        <div className="container px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-5xl font-cinzel font-bold text-foreground mb-4">
+              Avis Clients <span className="text-gradient-gold">⭐</span>
+            </h2>
+            <p className="text-muted-foreground max-w-xl mx-auto">
+              Ce que nos clients disent de nous
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+            {demoReviews.map((review) => (
+              <TestimonialCard key={review.id} review={review} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Instagram Feed */}
+      <section className="py-20 bg-card">
+        <div className="container px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-5xl font-cinzel font-bold text-foreground mb-4">
+              <Instagram className="inline h-8 w-8 text-accent mr-2" />
+              Suivez-nous
+            </h2>
+            <a
+              href={demoSalon.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent hover:underline font-medium"
+            >
+              @beaute_divine_ouaga
+            </a>
+          </div>
+          <div className="grid grid-cols-3 md:grid-cols-6 gap-3 max-w-4xl mx-auto">
+            {demoInstagramPosts.map((post) => (
+              <a
+                key={post.id}
+                href={demoSalon.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative aspect-square rounded-lg overflow-hidden"
+              >
+                <img
+                  src={post.image}
+                  alt="Instagram"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-accent/0 group-hover:bg-accent/50 transition-colors duration-300 flex items-center justify-center">
+                  <div className="opacity-0 group-hover:opacity-100 transition-opacity text-accent-foreground flex items-center gap-1 text-sm font-semibold">
+                    <Heart className="h-4 w-4" />
+                    {post.likes}
+                  </div>
+                </div>
+              </a>
+            ))}
           </div>
         </div>
       </section>

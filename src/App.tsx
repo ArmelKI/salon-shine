@@ -6,7 +6,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import ServicesPage from "./pages/ServicesPage";
 import AvantApresPage from "./pages/AvantApresPage";
+import GalleryPage from "./pages/GalleryPage";
 import RdvPage from "./pages/RdvPage";
+import ContactPage from "./pages/ContactPage";
 import AdminLayout from "./components/AdminLayout";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminServices from "./pages/admin/AdminServices";
@@ -27,7 +29,9 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/avant-apres" element={<AvantApresPage />} />
+          <Route path="/galerie" element={<GalleryPage />} />
           <Route path="/rdv" element={<RdvPage />} />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminDashboard />} />
             <Route path="services" element={<AdminServices />} />

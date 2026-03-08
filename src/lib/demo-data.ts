@@ -113,3 +113,73 @@ export const demoTransformations: Transformation[] = [
     service_id: "s6",
   },
 ];
+
+export interface Review {
+  id: string;
+  name: string;
+  rating: number;
+  text: string;
+  service: string;
+  avatar: string;
+  date: string;
+}
+
+export const demoReviews: Review[] = [
+  {
+    id: "r1",
+    name: "Aminata K.",
+    rating: 5,
+    text: "Le tressage est magnifique ! Les box braids sont parfaitement réalisées. Je recommande à 100%.",
+    service: "Tressage Box Braids",
+    avatar: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&h=100&fit=crop&crop=face",
+    date: "Il y a 3 jours",
+  },
+  {
+    id: "r2",
+    name: "Fatou D.",
+    rating: 5,
+    text: "Ma coloration est exactement ce que je voulais. L'équipe est très professionnelle et accueillante.",
+    service: "Coloration Complète",
+    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face",
+    date: "Il y a 1 semaine",
+  },
+  {
+    id: "r3",
+    name: "Ibrahim S.",
+    rating: 5,
+    text: "Meilleur barbier de Ouaga ! Coupe nette, barbe bien taillée. Service rapide et prix correct.",
+    service: "Barbier Complet",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face",
+    date: "Il y a 2 semaines",
+  },
+  {
+    id: "r4",
+    name: "Mariam O.",
+    rating: 4,
+    text: "Très bon lissage, mes cheveux sont doux et brillants. Le résultat dure longtemps.",
+    service: "Lissage Kératine",
+    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face",
+    date: "Il y a 3 semaines",
+  },
+];
+
+export const demoGalleryImages = [
+  { id: "g1", url: "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=600&fit=crop", caption: "Coupe moderne" },
+  { id: "g2", url: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&h=600&fit=crop", caption: "Box braids" },
+  { id: "g3", url: "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=600&h=600&fit=crop", caption: "Coloration" },
+  { id: "g4", url: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&h=600&fit=crop", caption: "Barbier" },
+  { id: "g5", url: "https://images.unsplash.com/photo-1595959183082-7b570b7e1e2b?w=600&h=600&fit=crop", caption: "Cornrows" },
+  { id: "g6", url: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&h=600&fit=crop", caption: "Lissage" },
+  { id: "g7", url: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&h=600&fit=crop", caption: "Tresses africaines" },
+  { id: "g8", url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=600&fit=crop", caption: "Coiffure naturelle" },
+  { id: "g9", url: "https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=600&h=600&fit=crop", caption: "Style élégant" },
+];
+
+export const demoInstagramPosts = [
+  { id: "i1", image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=300&h=300&fit=crop", likes: 234 },
+  { id: "i2", image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=300&h=300&fit=crop", likes: 189 },
+  { id: "i3", image: "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=300&h=300&fit=crop", likes: 312 },
+  { id: "i4", image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=300&h=300&fit=crop", likes: 156 },
+  { id: "i5", image: "https://images.unsplash.com/photo-1595959183082-7b570b7e1e2b?w=300&h=300&fit=crop", likes: 278 },
+  { id: "i6", image: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=300&h=300&fit=crop", likes: 201 },
+];
