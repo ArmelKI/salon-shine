@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback } from "react";
+import { motion } from "framer-motion";
 import { Transformation } from "@/lib/types";
 
 interface BeforeAfterSliderProps {
@@ -27,9 +28,17 @@ const BeforeAfterSlider = ({ transformation }: BeforeAfterSliderProps) => {
   };
 
   return (
-    <div className="space-y-3">
-      <div
+    <motion.div
+      className="space-y-3"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5 }}
+    >
+      <motion.div
         ref={containerRef}
+        whileHover={{ scale: 1.02 }}
+        transition={{ duration: 0.3 }}
         className="relative w-full aspect-[4/5] rounded-lg overflow-hidden cursor-col-resize select-none shadow-card"
         onMouseDown={handleMouseDown}
         onMouseUp={handleMouseUp}
@@ -60,22 +69,26 @@ const BeforeAfterSlider = ({ transformation }: BeforeAfterSliderProps) => {
           className="absolute top-0 bottom-0 w-1 bg-secondary shadow-gold z-10"
           style={{ left: `${sliderPosition}%`, transform: "translateX(-50%)" }}
         >
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full gradient-gold flex items-center justify-center shadow-gold">
+          <motion.div
+            animate={{ scale: [1, 1.1, 1] }}
+            transition={{ duration: 2, repeat: Infinity }}
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full gradient-gold flex items-center justify-center shadow-gold"
+          >
             <span className="text-primary-foreground text-xs font-bold">↔</span>
-          </div>
+          </motion.div>
         </div>
         {/* Labels */}
-        <div className="absolute top-3 left-3 bg-foreground/70 text-background px-3 py-1 rounded-full text-xs font-semibold z-20">
+        <div className="absolute top-3 left-3 bg-foreground/70 text-background px-3 py-1 rounded-full text-xs font-semibold z-20 backdrop-blur-sm">
           Avant
         </div>
-        <div className="absolute top-3 right-3 bg-secondary/90 text-secondary-foreground px-3 py-1 rounded-full text-xs font-semibold z-20">
+        <div className="absolute top-3 right-3 bg-secondary/90 text-secondary-foreground px-3 py-1 rounded-full text-xs font-semibold z-20 backdrop-blur-sm">
           Après ✨
         </div>
-      </div>
+      </motion.div>
       <p className="text-center font-cinzel text-sm font-semibold text-foreground">
         {transformation.title}
       </p>
-    </div>
+    </motion.div>
   );
 };
 

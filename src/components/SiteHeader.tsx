@@ -1,13 +1,22 @@
 import { Link, useLocation } from "react-router-dom";
 import { Scissors, Menu, X } from "lucide-react";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import WhatsAppButton from "./WhatsAppButton";
 import { demoSalon } from "@/lib/demo-data";
 
 const SiteHeader = () => {
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const prev = scrollY.getPrevious() || 0;
+    setHidden(latest > 150 && latest > prev);
+    setScrolled(latest > 50);
+  });
 
   const links = [
     { href: "/", label: "Accueil" },
@@ -22,14 +31,20 @@ const SiteHeader = () => {
   return (
     <motion.header
       initial={{ y: -80 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-      className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border"
+      animate={{ y: hidden ? -100 : 0 }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-background/90 backdrop-blur-xl shadow-card border-b border-border"
+          : "bg-background/60 backdrop-blur-md"
+      }`}
     >
       <div className="container flex items-center justify-between h-16">
-        <Link to="/" className="flex items-center gap-2">
-          <Scissors className="h-7 w-7 text-secondary" />
-          <span className="font-cinzel font-bold text-lg text-foreground">
+        <Link to="/" className="flex items-center gap-2 group">
+          <motion.div whileHover={{ rotate: 180 }} transition={{ duration: 0.5 }}>
+            <Scissors className="h-7 w-7 text-secondary" />
+          </motion.div>
+          <span className="font-cinzel font-bold text-lg text-foreground group-hover:text-primary transition-colors">
             {demoSalon.name}
           </span>
         </Link>
@@ -40,7 +55,7 @@ const SiteHeader = () => {
             <Link
               key={link.href}
               to={link.href}
-              className={`relative text-sm font-medium transition-colors hover:text-primary ${
+              className={`relative text-sm font-medium transition-colors hover:text-primary py-1 ${
                 location.pathname === link.href
                   ? "text-primary font-semibold"
                   : "text-muted-foreground"
@@ -56,13 +71,29 @@ const SiteHeader = () => {
               )}
             </Link>
           ))}
-          <WhatsAppButton phone={demoSalon.whatsapp} size="sm" />
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <WhatsAppButton phone={demoSalon.whatsapp} size="sm" />
+          </motion.div>
         </nav>
 
         {/* Mobile toggle */}
-        <button className="md:hidden text-foreground" onClick={() => setOpen(!open)}>
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        <motion.button
+          whileTap={{ scale: 0.9 }}
+          className="md:hidden text-foreground"
+          onClick={() => setOpen(!open)}
+        >
+          <AnimatePresence mode="wait">
+            {open ? (
+              <motion.div key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                <X className="h-6 w-6" />
+              </motion.div>
+            ) : (
+              <motion.div key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                <Menu className="h-6 w-6" />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.button>
       </div>
 
       {/* Mobile menu */}
@@ -73,20 +104,20 @@ const SiteHeader = () => {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="md:hidden bg-background border-b border-border px-4 pb-4 overflow-hidden"
+            className="md:hidden bg-background/95 backdrop-blur-xl border-b border-border px-4 pb-4 overflow-hidden"
           >
             {links.map((link, i) => (
               <motion.div
                 key={link.href}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, x: -30 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.05 }}
+                transition={{ delay: i * 0.05, ease: "easeOut" }}
               >
                 <Link
                   to={link.href}
                   onClick={() => setOpen(false)}
-                  className={`block py-3 font-medium border-b border-border/50 ${
-                    location.pathname === link.href ? "text-primary" : "text-foreground"
+                  className={`block py-3 font-medium border-b border-border/50 transition-colors ${
+                    location.pathname === link.href ? "text-primary" : "text-foreground hover:text-primary"
                   }`}
                 >
                   {link.label}
@@ -94,8 +125,8 @@ const SiteHeader = () => {
               </motion.div>
             ))}
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35 }}
               className="pt-3"
             >

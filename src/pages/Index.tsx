@@ -1,6 +1,7 @@
-import { Scissors, Star, Clock, Phone, Instagram, Heart } from "lucide-react";
+import { Scissors, Star, Clock, Phone, Instagram, Heart, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import ServiceCard from "@/components/ServiceCard";
@@ -9,58 +10,78 @@ import TestimonialCard from "@/components/TestimonialCard";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import SEOHead from "@/components/SEOHead";
+import ScrollProgress from "@/components/ScrollProgress";
+import FloatingParticles from "@/components/FloatingParticles";
+import TextReveal from "@/components/TextReveal";
+import CounterAnimation from "@/components/CounterAnimation";
+import MagneticButton from "@/components/MagneticButton";
+import PageTransition from "@/components/PageTransition";
 import AnimatedSection, { StaggerContainer, StaggerItem } from "@/components/AnimatedSection";
 import { demoSalon, demoServices, demoTransformations, demoReviews, demoInstagramPosts } from "@/lib/demo-data";
 
-const Index = () => {
-  return (
-    <div className="min-h-screen bg-background">
-      <SEOHead path="/" />
-      <SiteHeader />
+const HeroSection = () => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], [0, 200]);
+  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
 
-      {/* Hero */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-foreground/90 via-foreground/70 to-background z-10" />
-        <motion.img
-          initial={{ scale: 1.1 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 1.8, ease: "easeOut" }}
-          src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1920&h=1080&fit=crop"
-          alt="Salon de coiffure"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <div className="relative z-20 container text-center px-4 pt-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-flex items-center gap-2 bg-secondary/20 backdrop-blur-sm px-4 py-2 rounded-full mb-6"
-          >
-            <Scissors className="h-4 w-4 text-secondary" />
-            <span className="text-secondary text-sm font-semibold">Coiffure Professionnelle Ouagadougou</span>
-          </motion.div>
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
-            className="text-5xl md:text-7xl lg:text-8xl font-cinzel font-bold text-background mb-6"
-          >
-            {demoSalon.name}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="text-xl md:text-2xl text-background/80 max-w-3xl mx-auto mb-10 font-poppins"
-          >
-            Coiffure femme/homme • Tressage • Barbier • RDV WhatsApp 24/7
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center"
-          >
+  return (
+    <section ref={ref} className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-b from-foreground/90 via-foreground/70 to-background z-10" />
+      <FloatingParticles count={30} className="z-20" />
+      <motion.img
+        style={{ scale }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.2 }}
+        src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1920&h=1080&fit=crop"
+        alt="Salon de coiffure"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+      <motion.div style={{ y, opacity }} className="relative z-20 container text-center px-4 pt-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="inline-flex items-center gap-2 bg-secondary/20 backdrop-blur-sm px-4 py-2 rounded-full mb-6"
+        >
+          <Scissors className="h-4 w-4 text-secondary" />
+          <span className="text-secondary text-sm font-semibold">Coiffure Professionnelle Ouagadougou</span>
+        </motion.div>
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+          className="text-5xl md:text-7xl lg:text-8xl font-cinzel font-bold text-background mb-6"
+        >
+          {demoSalon.name.split("").map((char, i) => (
+            <motion.span
+              key={i}
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.5 + i * 0.04 }}
+              className="inline-block"
+            >
+              {char === " " ? "\u00A0" : char}
+            </motion.span>
+          ))}
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.8 }}
+          className="text-xl md:text-2xl text-background/80 max-w-3xl mx-auto mb-10 font-poppins"
+        >
+          Coiffure femme/homme • Tressage • Barbier • RDV WhatsApp 24/7
+        </motion.p>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 1.0 }}
+          className="flex flex-col sm:flex-row gap-4 justify-center"
+        >
+          <MagneticButton>
             <WhatsAppButton
               phone={demoSalon.whatsapp}
               message="Bonjour, je souhaite prendre RDV au salon"
@@ -68,41 +89,106 @@ const Index = () => {
               size="lg"
               className="text-lg px-8 py-6 rounded-full"
             />
+          </MagneticButton>
+          <MagneticButton>
             <Button variant="gold" size="lg" className="rounded-full px-8 py-6 text-lg" asChild>
               <Link to="/services">Voir les Tarifs</Link>
             </Button>
-          </motion.div>
-          {/* Trust badges */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 1.0 }}
-            className="flex flex-wrap justify-center gap-6 mt-12"
-          >
+          </MagneticButton>
+        </motion.div>
+        {/* Trust badges */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 1.2 }}
+          className="flex flex-wrap justify-center gap-6 mt-12"
+        >
+          {[
+            { icon: Star, text: "4.9★ Google" },
+            { icon: Clock, text: demoSalon.horaires },
+            { icon: Phone, text: "RDV 24/7" },
+          ].map((badge, i) => (
+            <motion.div
+              key={badge.text}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.3 + i * 0.1 }}
+              className="flex items-center gap-2 text-background/60 text-sm"
+            >
+              <badge.icon className="h-4 w-4 text-secondary" />
+              {badge.text}
+            </motion.div>
+          ))}
+        </motion.div>
+      </motion.div>
+      {/* Scroll indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 2 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20"
+      >
+        <motion.div
+          animate={{ y: [0, 12, 0] }}
+          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+          className="w-6 h-10 border-2 border-background/40 rounded-full flex justify-center pt-2"
+        >
+          <motion.div className="w-1.5 h-1.5 rounded-full bg-secondary" />
+        </motion.div>
+      </motion.div>
+    </section>
+  );
+};
+
+const Index = () => {
+  return (
+    <PageTransition className="min-h-screen bg-background">
+      <SEOHead path="/" />
+      <ScrollProgress />
+      <SiteHeader />
+
+      <HeroSection />
+
+      {/* Stats Band */}
+      <section className="py-8 gradient-gold relative overflow-hidden">
+        <FloatingParticles count={10} />
+        <div className="container">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {[
-              { icon: Star, text: "4.9★ Google" },
-              { icon: Clock, text: demoSalon.horaires },
-              { icon: Phone, text: "RDV 24/7" },
-            ].map((badge) => (
-              <div key={badge.text} className="flex items-center gap-2 text-background/60 text-sm">
-                <badge.icon className="h-4 w-4 text-secondary" />
-                {badge.text}
+              { value: 500, suffix: "+", label: "Clients satisfaits" },
+              { value: 4.9, suffix: "★", label: "Note Google" },
+              { value: 8, suffix: " ans", label: "D'expérience" },
+              { value: 15, suffix: "+", label: "Services" },
+            ].map((stat) => (
+              <div key={stat.label}>
+                <div className="text-3xl md:text-4xl font-cinzel font-bold text-primary-foreground">
+                  <CounterAnimation end={stat.value} suffix={stat.suffix} />
+                </div>
+                <p className="text-primary-foreground/70 text-sm mt-1">{stat.label}</p>
               </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Avant/Après Hero */}
-      <section className="py-20 bg-card">
+      <section className="py-20 bg-card relative overflow-hidden">
         <div className="container px-4">
           <AnimatedSection className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-cinzel font-bold text-foreground mb-4">
-              Avant / Après <span className="text-gradient-gold">✨</span>
-            </h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">
+            <TextReveal
+              text="Avant / Après ✨"
+              as="h2"
+              className="text-3xl md:text-5xl font-cinzel font-bold text-foreground mb-4"
+            />
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4 }}
+              className="text-muted-foreground max-w-xl mx-auto"
+            >
               Glissez pour voir la magie de nos coiffeurs professionnels
-            </p>
+            </motion.p>
           </AnimatedSection>
           <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {demoTransformations.slice(0, 3).map((t) => (
@@ -112,21 +198,33 @@ const Index = () => {
             ))}
           </StaggerContainer>
           <AnimatedSection delay={0.3} className="text-center mt-10">
-            <Button variant="outline" size="lg" asChild>
-              <Link to="/avant-apres">Voir toutes les transformations →</Link>
-            </Button>
+            <MagneticButton className="inline-block">
+              <Button variant="outline" size="lg" asChild>
+                <Link to="/avant-apres">Voir toutes les transformations →</Link>
+              </Button>
+            </MagneticButton>
           </AnimatedSection>
         </div>
       </section>
 
       {/* Services Populaires */}
-      <section id="tarifs" className="py-20 bg-background">
+      <section id="tarifs" className="py-20 bg-background relative">
         <div className="container px-4">
           <AnimatedSection className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-cinzel font-bold text-foreground mb-4">
-              Nos Services
-            </h2>
-            <p className="text-muted-foreground">Des prix transparents, un service de qualité</p>
+            <TextReveal
+              text="Nos Services"
+              as="h2"
+              className="text-3xl md:text-5xl font-cinzel font-bold text-foreground mb-4"
+            />
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+              className="text-muted-foreground"
+            >
+              Des prix transparents, un service de qualité
+            </motion.p>
           </AnimatedSection>
           <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {demoServices.map((service) => (
@@ -156,11 +254,18 @@ const Index = () => {
                 </thead>
                 <tbody>
                   {demoServices.map((s, i) => (
-                    <tr key={s.id} className={i % 2 === 0 ? "bg-card" : "bg-muted/50"}>
+                    <motion.tr
+                      key={s.id}
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: i * 0.05 }}
+                      className={i % 2 === 0 ? "bg-card" : "bg-muted/50"}
+                    >
                       <td className="p-4 font-medium text-foreground">{s.name}</td>
                       <td className="p-4 text-right font-bold text-gradient-gold">{s.price.toLocaleString()} XOF</td>
                       <td className="p-4 text-right text-muted-foreground">{s.duration_minutes}min</td>
-                    </tr>
+                    </motion.tr>
                   ))}
                 </tbody>
               </table>
@@ -173,12 +278,20 @@ const Index = () => {
       <section className="py-20 bg-background">
         <div className="container px-4">
           <AnimatedSection className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-cinzel font-bold text-foreground mb-4">
-              Avis Clients <span className="text-gradient-gold">⭐</span>
-            </h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">
+            <TextReveal
+              text="Avis Clients ⭐"
+              as="h2"
+              className="text-3xl md:text-5xl font-cinzel font-bold text-foreground mb-4"
+            />
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+              className="text-muted-foreground max-w-xl mx-auto"
+            >
               Ce que nos clients disent de nous
-            </p>
+            </motion.p>
           </AnimatedSection>
           <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
             {demoReviews.map((review) => (
@@ -191,11 +304,17 @@ const Index = () => {
       </section>
 
       {/* Instagram Feed */}
-      <section className="py-20 bg-card">
+      <section className="py-20 bg-card overflow-hidden">
         <div className="container px-4">
           <AnimatedSection className="text-center mb-12">
             <h2 className="text-3xl md:text-5xl font-cinzel font-bold text-foreground mb-4">
-              <Instagram className="inline h-8 w-8 text-accent mr-2" />
+              <motion.span
+                animate={{ rotate: [0, 10, -10, 0] }}
+                transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+                className="inline-block"
+              >
+                <Instagram className="inline h-8 w-8 text-accent mr-2" />
+              </motion.span>
               Suivez-nous
             </h2>
             <a
@@ -236,22 +355,33 @@ const Index = () => {
       </section>
 
       {/* CTA Final */}
-      <section className="py-20 gradient-gold text-center overflow-hidden">
+      <section className="py-20 gradient-gold text-center overflow-hidden relative">
+        <FloatingParticles count={15} />
         <AnimatedSection variant="scaleIn">
-          <div className="container px-4">
-            <h2 className="text-3xl md:text-5xl font-cinzel font-bold text-primary-foreground mb-6">
-              Réservez Maintenant
-            </h2>
-            <p className="text-primary-foreground/80 text-lg mb-8 max-w-lg mx-auto">
-              Un simple message WhatsApp suffit. Réponse en moins de 5 minutes !
-            </p>
-            <WhatsAppButton
-              phone={demoSalon.whatsapp}
-              message="Bonjour, je souhaite prendre RDV"
-              label="📲 RDV WhatsApp Maintenant"
-              size="lg"
-              className="text-lg px-10 py-6 rounded-full"
+          <div className="container px-4 relative z-10">
+            <TextReveal
+              text="Réservez Maintenant"
+              as="h2"
+              className="text-3xl md:text-5xl font-cinzel font-bold text-primary-foreground mb-6"
             />
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.5 }}
+              className="text-primary-foreground/80 text-lg mb-8 max-w-lg mx-auto"
+            >
+              Un simple message WhatsApp suffit. Réponse en moins de 5 minutes !
+            </motion.p>
+            <MagneticButton className="inline-block">
+              <WhatsAppButton
+                phone={demoSalon.whatsapp}
+                message="Bonjour, je souhaite prendre RDV"
+                label="📲 RDV WhatsApp Maintenant"
+                size="lg"
+                className="text-lg px-10 py-6 rounded-full"
+              />
+            </MagneticButton>
           </div>
         </AnimatedSection>
       </section>
@@ -263,14 +393,21 @@ const Index = () => {
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 2, type: "spring", stiffness: 200 }}
+        whileHover={{ scale: 1.2 }}
+        whileTap={{ scale: 0.9 }}
         href={`https://wa.me/${demoSalon.whatsapp.replace(/[^0-9]/g, "")}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[hsl(142,70%,40%)] flex items-center justify-center shadow-lg hover:scale-110 transition-transform md:hidden"
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[hsl(142,70%,40%)] flex items-center justify-center shadow-lg md:hidden"
       >
-        <Phone className="h-6 w-6 text-background" />
+        <motion.div
+          animate={{ scale: [1, 1.2, 1] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          <Phone className="h-6 w-6 text-background" />
+        </motion.div>
       </motion.a>
-    </div>
+    </PageTransition>
   );
 };
 
