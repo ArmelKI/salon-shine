@@ -211,14 +211,13 @@ const Index = () => {
       </section>
 
       {/* Services Populaires */}
-      <section id="tarifs" className="py-20 bg-background relative">
-        <div className="container px-4">
+      <section id="tarifs" className="py-20 bg-background relative overflow-hidden">
+        <GradientBlob className="-bottom-40 left-1/2" size="lg" />
+        <div className="container px-4 relative z-10">
           <AnimatedSection className="text-center mb-12">
-            <TextReveal
-              text="Nos Services"
-              as="h2"
-              className="text-3xl md:text-5xl font-cinzel font-bold text-foreground mb-4"
-            />
+            <h2 className="text-3xl md:text-5xl font-cinzel font-bold text-foreground mb-4">
+              <SplitText text="Nos Services" animation="bounce" />
+            </h2>
             <motion.p
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
