@@ -1,4 +1,4 @@
-import { Service, Transformation, Salon } from "./types";
+import { Service, Transformation, Salon, Review } from "./types";
 import {
   seedSalon,
   seedServices,
@@ -8,15 +8,7 @@ import {
   seedInstagramPosts,
 } from "./seed-data";
 
-export interface Review {
-  id: string;
-  name: string;
-  rating: number;
-  text: string;
-  service: string;
-  avatar: string;
-  date: string;
-}
+export type { Review };
 
 export const demoSalon: Salon = seedSalon;
 export const demoServices: Service[] = seedServices;
