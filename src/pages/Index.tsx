@@ -1,4 +1,4 @@
-import { Scissors, Star, Clock, Phone, Instagram, Heart, Sparkles } from "lucide-react";
+import { Scissors, Star, Clock, Phone, Instagram, Heart, Shield, Sparkles, Users, Award, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
@@ -19,6 +19,7 @@ import PageTransition from "@/components/PageTransition";
 import AnimatedSection, { StaggerContainer, StaggerItem } from "@/components/AnimatedSection";
 import GradientBlob from "@/components/GradientBlob";
 import SplitText from "@/components/SplitText";
+import Marquee from "@/components/Marquee";
 import { demoSalon, demoServices, demoTransformations, demoReviews, demoInstagramPosts } from "@/lib/demo-data";
 
 const HeroSection = () => {
