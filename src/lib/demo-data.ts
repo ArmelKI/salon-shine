@@ -1,29 +1,12 @@
 import { Service, Transformation, Salon } from "./types";
-
-/**
- * TEMPLATE VIDE - Données par défaut pour un nouveau salon.
- * Pour remplir avec des données démo, voir seed-data.ts
- */
-
-export const demoSalon: Salon = {
-  id: "",
-  slug: "",
-  name: "Nom du Salon",
-  whatsapp: "",
-  phone: "",
-  google_calendar: "",
-  instagram: "",
-  colors: { primary: "#8B4513", secondary: "#FFD700", accent: "#C71585" },
-  slogan: "Votre slogan ici",
-  logo_url: "",
-  horaires: "",
-  quartiers: [],
-  published: false,
-};
-
-export const demoServices: Service[] = [];
-
-export const demoTransformations: Transformation[] = [];
+import {
+  seedSalon,
+  seedServices,
+  seedTransformations,
+  seedReviews,
+  seedGalleryImages,
+  seedInstagramPosts,
+} from "./seed-data";
 
 export interface Review {
   id: string;
@@ -35,8 +18,9 @@ export interface Review {
   date: string;
 }
 
-export const demoReviews: Review[] = [];
-
-export const demoGalleryImages: { id: string; url: string; caption: string }[] = [];
-
-export const demoInstagramPosts: { id: string; image: string; likes: number }[] = [];
+export const demoSalon: Salon = seedSalon;
+export const demoServices: Service[] = seedServices;
+export const demoTransformations: Transformation[] = seedTransformations;
+export const demoReviews: Review[] = seedReviews;
+export const demoGalleryImages: { id: string; url: string; caption: string }[] = seedGalleryImages;
+export const demoInstagramPosts: { id: string; image: string; likes: number }[] = seedInstagramPosts;
