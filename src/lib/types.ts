@@ -33,3 +33,13 @@ export interface Transformation {
   title: string;
   service_id: string;
 }
+
+export interface Review {
+  id: string;
+  name: string;
+  rating: number;
+  text: string;
+  service: string;
+  avatar: string;
+  date: string;
+}

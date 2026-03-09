@@ -12,8 +12,7 @@
  * Ou utilisez ce fichier pour insérer en base de données (Supabase).
  */
 
-import { Salon, Service, Transformation } from "./types";
-import { Review } from "./demo-data";
+import { Salon, Service, Transformation, Review } from "./types";
 
 export const seedSalon: Salon = {
   id: "1",
