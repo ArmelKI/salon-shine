@@ -1,18 +1,12 @@
 import { useState } from "react";
-import { Plus, Trash2, Image } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { demoGalleryImages } from "@/lib/demo-data";
+import { useStore, GalleryImage } from "@/lib/store";
 import { toast } from "sonner";
 
-interface GalleryImage {
-  id: string;
-  url: string;
-  caption: string;
-}
-
 const AdminGallery = () => {
-  const [images, setImages] = useState<GalleryImage[]>(demoGalleryImages);
+  const { galleryImages, setGalleryImages } = useStore();
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ url: "", caption: "" });
 
@@ -23,14 +17,14 @@ const AdminGallery = () => {
       url: form.url || "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=600&fit=crop",
       caption: form.caption,
     };
-    setImages([...images, newImg]);
+    setGalleryImages([...galleryImages, newImg]);
     setShowForm(false);
     setForm({ url: "", caption: "" });
     toast.success("Image ajoutée à la galerie !");
   };
 
   const handleDelete = (id: string) => {
-    setImages(images.filter((img) => img.id !== id));
+    setGalleryImages(galleryImages.filter((img) => img.id !== id));
     toast.success("Image supprimée");
   };
 
@@ -39,7 +33,7 @@ const AdminGallery = () => {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-cinzel font-bold text-foreground">Galerie</h1>
-          <p className="text-muted-foreground">Gérez les photos de votre salon ({images.length} photos)</p>
+          <p className="text-muted-foreground">Gérez les photos de votre salon ({galleryImages.length} photos)</p>
         </div>
         <Button variant="gold" onClick={() => setShowForm(true)}>
           <Plus className="h-4 w-4 mr-1" /> Ajouter
@@ -59,7 +53,7 @@ const AdminGallery = () => {
       )}
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {images.map((img) => (
+        {galleryImages.map((img) => (
           <div key={img.id} className="group relative rounded-lg overflow-hidden border border-border shadow-card">
             <img src={img.url} alt={img.caption} className="w-full aspect-square object-cover" />
             <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/50 transition-colors flex items-center justify-center">

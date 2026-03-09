@@ -1,9 +1,10 @@
 import { Link, useLocation } from "react-router-dom";
-import { Scissors, Menu, X } from "lucide-react";
-import { useState, useEffect } from "react";
+import { Scissors, Menu, X, Moon, Sun } from "lucide-react";
+import { useState } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
+import { useTheme } from "next-themes";
 import WhatsAppButton from "./WhatsAppButton";
-import { demoSalon } from "@/lib/demo-data";
+import { useStore } from "@/lib/store";
 
 const SiteHeader = () => {
   const [open, setOpen] = useState(false);
@@ -11,6 +12,8 @@ const SiteHeader = () => {
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const { scrollY } = useScroll();
+  const { theme, setTheme } = useTheme();
+  const { salon } = useStore();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     const prev = scrollY.getPrevious() || 0;
@@ -45,7 +48,7 @@ const SiteHeader = () => {
             <Scissors className="h-7 w-7 text-secondary" />
           </motion.div>
           <span className="font-cinzel font-bold text-lg text-foreground group-hover:text-primary transition-colors">
-            {demoSalon.name}
+            {salon.name}
           </span>
         </Link>
 
@@ -71,29 +74,60 @@ const SiteHeader = () => {
               )}
             </Link>
           ))}
+
+          {/* Dark mode toggle */}
+          <motion.button
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            className="p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+            aria-label="Toggle theme"
+          >
+            <AnimatePresence mode="wait">
+              {theme === "dark" ? (
+                <motion.div key="sun" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                  <Sun className="h-4 w-4" />
+                </motion.div>
+              ) : (
+                <motion.div key="moon" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                  <Moon className="h-4 w-4" />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.button>
+
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <WhatsAppButton phone={demoSalon.whatsapp} size="sm" />
+            <WhatsAppButton phone={salon.whatsapp} size="sm" />
           </motion.div>
         </nav>
 
-        {/* Mobile toggle */}
-        <motion.button
-          whileTap={{ scale: 0.9 }}
-          className="md:hidden text-foreground"
-          onClick={() => setOpen(!open)}
-        >
-          <AnimatePresence mode="wait">
-            {open ? (
-              <motion.div key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
-                <X className="h-6 w-6" />
-              </motion.div>
-            ) : (
-              <motion.div key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
-                <Menu className="h-6 w-6" />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.button>
+        {/* Mobile: theme toggle + hamburger */}
+        <div className="md:hidden flex items-center gap-2">
+          <motion.button
+            whileTap={{ scale: 0.9 }}
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            className="p-2 rounded-full text-muted-foreground hover:text-foreground"
+          >
+            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </motion.button>
+          <motion.button
+            whileTap={{ scale: 0.9 }}
+            className="text-foreground"
+            onClick={() => setOpen(!open)}
+          >
+            <AnimatePresence mode="wait">
+              {open ? (
+                <motion.div key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                  <X className="h-6 w-6" />
+                </motion.div>
+              ) : (
+                <motion.div key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                  <Menu className="h-6 w-6" />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.button>
+        </div>
       </div>
 
       {/* Mobile menu */}
@@ -130,7 +164,7 @@ const SiteHeader = () => {
               transition={{ delay: 0.35 }}
               className="pt-3"
             >
-              <WhatsAppButton phone={demoSalon.whatsapp} className="w-full" />
+              <WhatsAppButton phone={salon.whatsapp} className="w-full" />
             </motion.div>
           </motion.div>
         )}

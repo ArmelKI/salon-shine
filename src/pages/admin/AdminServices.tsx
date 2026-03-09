@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { demoServices } from "@/lib/demo-data";
+import { useStore } from "@/lib/store";
 import { Service } from "@/lib/types";
 
 const AdminServices = () => {
-  const [services, setServices] = useState<Service[]>(demoServices);
+  const { services, setServices } = useStore();
   const [editing, setEditing] = useState<Service | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ name: "", price: "", duration_minutes: "", description: "", tags: "" });

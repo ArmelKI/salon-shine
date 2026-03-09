@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { demoTransformations } from "@/lib/demo-data";
+import { useStore } from "@/lib/store";
 import { Transformation } from "@/lib/types";
 
 const AdminAvantApres = () => {
-  const [transformations, setTransformations] = useState<Transformation[]>(demoTransformations);
+  const { transformations, setTransformations } = useStore();
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ title: "", avant_image: "", apres_image: "" });
 
