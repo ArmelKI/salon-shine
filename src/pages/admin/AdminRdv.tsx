@@ -1,20 +1,30 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { demoSalon } from "@/lib/demo-data";
+import { useStore } from "@/lib/store";
 import { toast } from "sonner";
 
 const AdminRdv = () => {
+  const { salon, setSalon } = useStore();
+
   const [settings, setSettings] = useState({
-    whatsapp: demoSalon.whatsapp,
-    phone: demoSalon.phone,
-    google_calendar: demoSalon.google_calendar,
-    horaires: demoSalon.horaires,
-    quartiers: demoSalon.quartiers.join(", "),
+    whatsapp: salon.whatsapp,
+    phone: salon.phone,
+    google_calendar: salon.google_calendar,
+    horaires: salon.horaires,
+    quartiers: salon.quartiers.join(", "),
     message_rdv: "Bonjour, votre RDV [service] le [date] à [heure] est confirmé !",
   });
 
   const handleSave = () => {
+    setSalon({
+      ...salon,
+      whatsapp: settings.whatsapp,
+      phone: settings.phone,
+      google_calendar: settings.google_calendar,
+      horaires: settings.horaires,
+      quartiers: settings.quartiers.split(",").map((q) => q.trim()).filter(Boolean),
+    });
     toast.success("Paramètres RDV enregistrés !");
   };
 
