@@ -289,6 +289,55 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Pourquoi nous choisir */}
+      <section className="py-20 bg-background relative overflow-hidden">
+        <GradientBlob className="top-10 right-10" size="sm" />
+        <div className="container px-4 relative z-10">
+          <AnimatedSection className="text-center mb-14">
+            <h2 className="text-3xl md:text-5xl font-cinzel font-bold text-foreground mb-4">
+              <SplitText text="Pourquoi nous choisir ?" animation="fadeUp" />
+            </h2>
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+              className="text-muted-foreground max-w-xl mx-auto"
+            >
+              Une expérience premium à chaque visite
+            </motion.p>
+          </AnimatedSection>
+          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {[
+              { icon: Award, title: "Coiffeurs Certifiés", desc: "Tous nos stylistes sont formés aux dernières tendances africaines et internationales.", color: "text-secondary" },
+              { icon: Clock, title: "RDV en 5 min", desc: "Réservez en un message WhatsApp. Confirmation immédiate, pas d'attente.", color: "text-accent" },
+              { icon: Shield, title: "Produits Premium", desc: "Uniquement des produits professionnels adaptés à tous types de cheveux.", color: "text-primary" },
+              { icon: Users, title: "+500 Clients Fidèles", desc: "Une clientèle fidèle depuis plus de 8 ans. La confiance se mérite.", color: "text-secondary" },
+              { icon: Zap, title: "Service Express", desc: "Certains services disponibles sans attente. Votre temps est précieux.", color: "text-accent" },
+              { icon: Heart, title: "Ambiance Chaleureuse", desc: "Un accueil personnalisé dans un cadre confortable et moderne.", color: "text-primary" },
+            ].map((feat, i) => (
+              <StaggerItem key={feat.title}>
+                <motion.div
+                  whileHover={{ y: -6, boxShadow: "0 16px 40px -8px hsl(var(--primary) / 0.15)" }}
+                  transition={{ duration: 0.3 }}
+                  className="bg-card rounded-xl border border-border p-6 shadow-card group"
+                >
+                  <motion.div
+                    whileHover={{ rotate: 15, scale: 1.15 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                    className={`inline-flex p-3 rounded-lg bg-muted mb-4 ${feat.color}`}
+                  >
+                    <feat.icon className="h-6 w-6" />
+                  </motion.div>
+                  <h3 className="font-cinzel font-bold text-foreground mb-2">{feat.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{feat.desc}</p>
+                </motion.div>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        </div>
+      </section>
+
       {/* Testimonials */}
       <section className="py-20 bg-background">
         <div className="container px-4">
