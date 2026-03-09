@@ -176,6 +176,18 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Marquee band */}
+      <section className="py-4 bg-foreground overflow-hidden">
+        <Marquee speed={25} className="text-background/70">
+          {[...demoServices.map(s => s.name), ...demoServices.flatMap(s => s.tags)].map((item, i) => (
+            <span key={i} className="flex items-center gap-4 text-sm font-cinzel font-semibold uppercase tracking-widest whitespace-nowrap">
+              <Sparkles className="h-3.5 w-3.5 text-secondary shrink-0" />
+              {item}
+            </span>
+          ))}
+        </Marquee>
+      </section>
+
       {/* Avant/Après Hero */}
       <section className="py-20 bg-card relative overflow-hidden">
         <GradientBlob className="top-10 right-10" />
