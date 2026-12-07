@@ -5,7 +5,6 @@ import { fr } from "date-fns/locale";
 import { motion, AnimatePresence } from "framer-motion";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import { Button } from "@/components/ui/button";
 import TextReveal from "@/components/TextReveal";
 import PageTransition from "@/components/PageTransition";
@@ -30,16 +29,13 @@ const stepVariants = {
 const RdvPage = () => {
   const { salon, services } = useStore();
   const [step, setStep] = useState(1);
+  const [confirmed, setConfirmed] = useState(false);
   const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
 
   const today = startOfToday();
   const dates = Array.from({ length: 14 }, (_, i) => addDays(today, i));
-
-  const whatsappMessage = selectedService && selectedDate && selectedTime
-    ? `Bonjour, je souhaite un RDV pour ${selectedService.name} le ${format(selectedDate, "EEEE d MMMM", { locale: fr })} à ${selectedTime}. Merci !`
-    : "Bonjour, je souhaite prendre RDV";
 
   return (
     <PageTransition className="min-h-screen bg-background">
@@ -57,7 +53,7 @@ const RdvPage = () => {
             <div className="flex items-center justify-center gap-2 mb-10">
               {[{ num: 1, label: "Service" }, { num: 2, label: "Date & Heure" }, { num: 3, label: "Confirmer" }].map((s, i) => (
                 <div key={s.num} className="flex items-center gap-2">
-                  <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }} onClick={() => s.num < step && setStep(s.num)} className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all ${step >= s.num ? "gradient-gold text-primary-foreground shadow-gold" : "bg-muted text-muted-foreground"}`}>
+                  <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }} onClick={() => { if (s.num < step) { setConfirmed(false); setStep(s.num); } }} className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all ${step >= s.num ? "gradient-gold text-primary-foreground shadow-gold" : "bg-muted text-muted-foreground"}`}>
                     {step > s.num ? <CheckCircle className="h-5 w-5" /> : s.num}
                   </motion.button>
                   <span className={`text-sm font-medium hidden sm:inline ${step >= s.num ? "text-foreground" : "text-muted-foreground"}`}>{s.label}</span>
@@ -110,7 +106,7 @@ const RdvPage = () => {
                     {dates.map((date, i) => {
                       const isSelected = selectedDate && format(date, "yyyy-MM-dd") === format(selectedDate, "yyyy-MM-dd");
                       return (
-                        <motion.button key={date.toISOString()} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => { setSelectedDate(date); setSelectedTime(null); }} className={`flex-shrink-0 w-16 py-3 rounded-lg text-center transition-all ${isSelected ? "gradient-gold text-primary-foreground shadow-gold" : "bg-card border border-border hover:border-secondary"}`}>
+                        <motion.button key={date.toISOString()} aria-label={format(date, "EEEE d MMMM", { locale: fr })} aria-pressed={Boolean(isSelected)} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => { setSelectedDate(date); setSelectedTime(null); }} className={`flex-shrink-0 w-16 py-3 rounded-lg text-center transition-all ${isSelected ? "gradient-gold text-primary-foreground shadow-gold" : "bg-card border border-border hover:border-secondary"}`}>
                           <p className="text-xs font-medium capitalize">{format(date, "EEE", { locale: fr })}</p>
                           <p className="text-lg font-bold">{format(date, "d")}</p>
                           <p className="text-xs capitalize">{format(date, "MMM", { locale: fr })}</p>
@@ -125,7 +121,7 @@ const RdvPage = () => {
                       <p className="text-sm font-semibold text-foreground mb-3">🕐 Heure</p>
                       <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-7 gap-2">
                         {timeSlots.map((time, i) => (
-                          <motion.button key={time} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.02 }} whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.95 }} onClick={() => setSelectedTime(time)} className={`py-2.5 rounded-lg text-sm font-medium transition-all ${selectedTime === time ? "gradient-gold text-primary-foreground shadow-gold" : "bg-card border border-border hover:border-secondary"}`}>
+                          <motion.button key={time} aria-pressed={selectedTime === time} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.02 }} whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.95 }} onClick={() => setSelectedTime(time)} className={`py-2.5 rounded-lg text-sm font-medium transition-all ${selectedTime === time ? "gradient-gold text-primary-foreground shadow-gold" : "bg-card border border-border hover:border-secondary"}`}>
                             {time}
                           </motion.button>
                         ))}
@@ -145,7 +141,7 @@ const RdvPage = () => {
 
             {step === 3 && selectedService && selectedDate && selectedTime && (
               <motion.div key="step3" variants={stepVariants} initial="enter" animate="center" exit="exit" transition={{ duration: 0.35, ease: "easeOut" }} className="space-y-6">
-                <h2 className="text-xl font-cinzel font-bold text-foreground text-center">Confirmez votre rendez-vous</h2>
+                <h2 className="text-xl font-cinzel font-bold text-foreground text-center">Vérifiez votre réservation</h2>
                 <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.15 }} className="bg-card rounded-lg border border-border p-8 shadow-card max-w-lg mx-auto space-y-6">
                   <div className="space-y-4">
                     {[
@@ -165,10 +161,10 @@ const RdvPage = () => {
                     </motion.div>
                   </div>
                   <MagneticButton>
-                    <WhatsAppButton phone={salon.whatsapp} message={whatsappMessage} label="📲 Confirmer par WhatsApp" size="lg" className="w-full text-lg py-6 rounded-full" />
+                    <Button variant="gold" size="lg" className="w-full" disabled={confirmed} onClick={() => setConfirmed(true)}>Confirmer le créneau fictif</Button>
                   </MagneticButton>
-                  <p className="text-xs text-center text-muted-foreground">Votre RDV sera confirmé dès réception de notre réponse WhatsApp</p>
-                  <Button variant="ghost" onClick={() => setStep(2)} className="w-full text-sm">← Modifier la date/heure</Button>
+                  <p role="status" className="text-sm text-center text-muted-foreground">{confirmed ? "Réservation de démonstration confirmée." : "Ce créneau est fictif et aucune demande ne sera envoyée."}</p>
+                  <Button variant="ghost" onClick={() => { setConfirmed(false); setStep(2); }} className="w-full text-sm">← Modifier la date/heure</Button>
                 </motion.div>
               </motion.div>
             )}

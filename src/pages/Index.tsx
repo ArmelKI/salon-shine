@@ -344,36 +344,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Instagram Feed */}
-      <section className="py-20 bg-card overflow-hidden">
-        <div className="container px-4">
-          <AnimatedSection className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-cinzel font-bold text-foreground mb-4">
-              <motion.span animate={{ rotate: [0, 10, -10, 0] }} transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }} className="inline-block">
-                <Instagram className="inline h-8 w-8 text-accent mr-2" />
-              </motion.span>
-              Suivez-nous
-            </h2>
-            <a href={salon.instagram} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline font-medium">
-              {salon.instagram.replace("https://instagram.com/", "@")}
-            </a>
-          </AnimatedSection>
-          <StaggerContainer staggerDelay={0.05} className="grid grid-cols-3 md:grid-cols-6 gap-3 max-w-4xl mx-auto">
-            {demoInstagramPosts.map((post) => (
-              <StaggerItem key={post.id}>
-                <a href={salon.instagram} target="_blank" rel="noopener noreferrer" className="group relative aspect-square rounded-lg overflow-hidden block">
-                  <img src={post.image} alt="Instagram" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
-                  <div className="absolute inset-0 bg-accent/0 group-hover:bg-accent/50 transition-colors duration-300 flex items-center justify-center">
-                    <div className="opacity-0 group-hover:opacity-100 transition-opacity text-accent-foreground flex items-center gap-1 text-sm font-semibold">
-                      <Heart className="h-4 w-4" /> {post.likes}
-                    </div>
-                  </div>
-                </a>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
 
       {/* CTA Final */}
       <section className="py-20 gradient-animated text-center overflow-hidden relative">
@@ -395,22 +365,7 @@ const Index = () => {
 
       <SiteFooter />
 
-      {/* Floating WhatsApp (mobile) */}
-      <motion.a
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 2, type: "spring", stiffness: 200 }}
-        whileHover={{ scale: 1.2 }}
-        whileTap={{ scale: 0.9 }}
-        href={`https://wa.me/${salon.whatsapp.replace(/[^0-9]/g, "")}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[hsl(142,70%,40%)] flex items-center justify-center shadow-lg md:hidden"
-      >
-        <motion.div animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 2, repeat: Infinity }}>
-          <Phone className="h-6 w-6 text-background" />
-        </motion.div>
-      </motion.a>
+
     </PageTransition>
   );
 };

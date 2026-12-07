@@ -28,7 +28,6 @@ const SiteHeader = () => {
     { href: "/galerie", label: "Galerie" },
     { href: "/avis", label: "Avis" },
     { href: "/rdv", label: "RDV" },
-    { href: "/contact", label: "Contact" },
   ];
 
   return (
@@ -42,6 +41,7 @@ const SiteHeader = () => {
           : "bg-background/60 backdrop-blur-md"
       }`}
     >
+      <aside className="bg-foreground px-4 py-2 text-center text-sm text-background" aria-label="Mode démonstration">Démo portfolio · Salon, tarifs et créneaux fictifs</aside>
       <div className="container flex items-center justify-between h-16">
         <Link to="/" className="flex items-center gap-2 group">
           <motion.div whileHover={{ rotate: 180 }} transition={{ duration: 0.5 }}>

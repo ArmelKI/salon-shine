@@ -1,31 +1,15 @@
-import { Phone } from "lucide-react";
+import { Calendar } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
-interface WhatsAppButtonProps {
-  phone: string;
+export default function BookingDemoLink({ className, size = "default" }: {
+  phone?: string;
   message?: string;
   label?: string;
   className?: string;
   size?: "default" | "sm" | "lg" | "icon";
+}) {
+  return <Button variant="gold" size={size} className={className} asChild>
+    <Link to="/rdv"><Calendar className="h-5 w-5" /> Essayer la réservation</Link>
+  </Button>;
 }
-
-const WhatsAppButton = ({
-  phone,
-  message = "Bonjour, je souhaite prendre RDV",
-  label = "RDV WhatsApp",
-  className,
-  size = "default",
-}: WhatsAppButtonProps) => {
-  const url = `https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(message)}`;
-
-  return (
-    <Button variant="whatsapp" size={size} className={className} asChild>
-      <a href={url} target="_blank" rel="noopener noreferrer">
-        <Phone className="h-5 w-5" />
-        {label}
-      </a>
-    </Button>
-  );
-};
-
-export default WhatsAppButton;

@@ -24,15 +24,6 @@ const SiteFooter = () => {
               <div className="space-y-2 text-sm text-background/70">
                 <p className="flex items-center gap-2"><Phone className="h-4 w-4" /> {salon.phone}</p>
                 <p className="flex items-center gap-2"><MapPin className="h-4 w-4" /> Ouagadougou, Burkina Faso</p>
-                <motion.a
-                  whileHover={{ x: 4 }}
-                  href={salon.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 hover:text-secondary transition-colors"
-                >
-                  <Instagram className="h-4 w-4" /> Instagram
-                </motion.a>
               </div>
             </div>
             <div>
