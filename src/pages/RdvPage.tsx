@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Calendar, Clock, MapPin, Phone, CheckCircle, ChevronRight } from "lucide-react";
 import { format, addDays, startOfToday } from "date-fns";
 import { fr } from "date-fns/locale";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { Button } from "@/components/ui/button";
@@ -12,13 +12,7 @@ import MagneticButton from "@/components/MagneticButton";
 import AnimatedSection from "@/components/AnimatedSection";
 import { useStore } from "@/lib/store";
 import { Service } from "@/lib/types";
-
-const timeSlots = [
-  "08:00", "08:30", "09:00", "09:30", "10:00", "10:30",
-  "11:00", "11:30", "12:00", "14:00", "14:30", "15:00",
-  "15:30", "16:00", "16:30", "17:00", "17:30", "18:00",
-  "18:30", "19:00", "19:30",
-];
+import { bookingEnd, bookingStarts, closingTime } from "@/lib/booking-schedule";
 
 const stepVariants = {
   enter: { opacity: 0, x: 40 },
@@ -33,11 +27,30 @@ const RdvPage = () => {
   const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
+  const moveFocus = useRef(false);
+  const timeSlots = selectedDate && selectedService
+    ? bookingStarts(selectedDate.getDay(), selectedService.duration_minutes)
+    : [];
+  const selectedSlot = selectedTime && timeSlots.includes(selectedTime) ? selectedTime : null;
+
+  function showStep(nextStep: number) {
+    moveFocus.current = true;
+    setConfirmed(false);
+    setStep(nextStep);
+  }
+
+  const focusStep = useCallback((node: HTMLHeadingElement | null) => {
+    if (!node || !moveFocus.current) return;
+    moveFocus.current = false;
+    node.focus({ preventScroll: true });
+    node.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }, []);
 
   const today = startOfToday();
   const dates = Array.from({ length: 14 }, (_, i) => addDays(today, i));
 
   return (
+    <MotionConfig reducedMotion="user">
     <PageTransition className="min-h-screen bg-background">
       <SiteHeader />
       <div className="pt-24 pb-20">
@@ -53,7 +66,7 @@ const RdvPage = () => {
             <div className="flex items-center justify-center gap-2 mb-10">
               {[{ num: 1, label: "Service" }, { num: 2, label: "Date & Heure" }, { num: 3, label: "Confirmer" }].map((s, i) => (
                 <div key={s.num} className="flex items-center gap-2">
-                  <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }} onClick={() => { if (s.num < step) { setConfirmed(false); setStep(s.num); } }} className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all ${step >= s.num ? "gradient-gold text-primary-foreground shadow-gold" : "bg-muted text-muted-foreground"}`}>
+                  <motion.button aria-label={s.label} aria-current={s.num === step ? "step" : undefined} disabled={s.num >= step} whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }} onClick={() => showStep(s.num)} className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all ${step >= s.num ? "gradient-gold text-primary-foreground shadow-gold" : "bg-muted text-muted-foreground"}`}>
                     {step > s.num ? <CheckCircle className="h-5 w-5" /> : s.num}
                   </motion.button>
                   <span className={`text-sm font-medium hidden sm:inline ${step >= s.num ? "text-foreground" : "text-muted-foreground"}`}>{s.label}</span>
@@ -66,10 +79,14 @@ const RdvPage = () => {
           <AnimatePresence mode="wait">
             {step === 1 && (
               <motion.div key="step1" variants={stepVariants} initial="enter" animate="center" exit="exit" transition={{ duration: 0.35, ease: "easeOut" }} className="space-y-4">
-                <h2 className="text-xl font-cinzel font-bold text-foreground mb-4">Choisissez votre service</h2>
+                <h2 ref={focusStep} tabIndex={-1} className="text-xl font-cinzel font-bold text-foreground mb-4 scroll-mt-24">Choisissez votre service</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {services.map((service, i) => (
-                    <motion.button key={service.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }} whileHover={{ y: -4, boxShadow: "0 8px 32px -8px hsl(51 100% 50% / 0.3)" }} onClick={() => { setSelectedService(service); setStep(2); }} className={`text-left bg-card rounded-lg border-2 p-5 shadow-card transition-colors ${selectedService?.id === service.id ? "border-secondary" : "border-border"}`}>
+                    <motion.button key={service.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }} whileHover={{ y: -4, boxShadow: "0 8px 32px -8px hsl(51 100% 50% / 0.3)" }} onClick={() => {
+                      if (selectedService?.id !== service.id) setSelectedTime(null);
+                      setSelectedService(service);
+                      showStep(2);
+                    }} className={`text-left bg-card rounded-lg border-2 p-5 shadow-card transition-colors ${selectedService?.id === service.id ? "border-secondary" : "border-border"}`}>
                       <div className="flex items-start gap-4">
                         <img src={service.image_url} alt={service.name} className="w-16 h-16 rounded-lg object-cover flex-shrink-0" />
                         <div className="flex-1 min-w-0">
@@ -90,8 +107,8 @@ const RdvPage = () => {
             {step === 2 && selectedService && (
               <motion.div key="step2" variants={stepVariants} initial="enter" animate="center" exit="exit" transition={{ duration: 0.35, ease: "easeOut" }} className="space-y-6">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xl font-cinzel font-bold text-foreground">Choisissez la date et l'heure</h2>
-                  <Button variant="ghost" onClick={() => setStep(1)} className="text-sm">← Changer service</Button>
+                  <h2 ref={focusStep} tabIndex={-1} className="text-xl font-cinzel font-bold text-foreground scroll-mt-24">Choisissez la date et l'heure</h2>
+                  <Button variant="ghost" onClick={() => showStep(1)} className="text-sm">← Changer service</Button>
                 </div>
                 <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-card rounded-lg border border-secondary/30 p-4 flex items-center gap-4">
                   <img src={selectedService.image_url} alt={selectedService.name} className="w-12 h-12 rounded-lg object-cover" />
@@ -118,7 +135,7 @@ const RdvPage = () => {
                 <AnimatePresence>
                   {selectedDate && (
                     <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3 }}>
-                      <p className="text-sm font-semibold text-foreground mb-3">🕐 Heure</p>
+                      <p className="text-sm font-semibold text-foreground mb-3">Heure de début · fermeture à {closingTime(selectedDate.getDay())}</p>
                       <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-7 gap-2">
                         {timeSlots.map((time, i) => (
                           <motion.button key={time} aria-pressed={selectedTime === time} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.02 }} whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.95 }} onClick={() => setSelectedTime(time)} className={`py-2.5 rounded-lg text-sm font-medium transition-all ${selectedTime === time ? "gradient-gold text-primary-foreground shadow-gold" : "bg-card border border-border hover:border-secondary"}`}>
@@ -129,25 +146,26 @@ const RdvPage = () => {
                     </motion.div>
                   )}
                 </AnimatePresence>
-                {selectedDate && selectedTime && (
+                {selectedDate && selectedSlot && (
                   <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="text-center pt-4">
                     <MagneticButton className="inline-block">
-                      <Button variant="gold" size="lg" className="rounded-full px-10 text-lg" onClick={() => setStep(3)}>Continuer →</Button>
+                      <Button variant="gold" size="lg" className="rounded-full px-10 text-lg" onClick={() => showStep(3)}>Continuer →</Button>
                     </MagneticButton>
                   </motion.div>
                 )}
               </motion.div>
             )}
 
-            {step === 3 && selectedService && selectedDate && selectedTime && (
+            {step === 3 && selectedService && selectedDate && selectedSlot && (
               <motion.div key="step3" variants={stepVariants} initial="enter" animate="center" exit="exit" transition={{ duration: 0.35, ease: "easeOut" }} className="space-y-6">
-                <h2 className="text-xl font-cinzel font-bold text-foreground text-center">Vérifiez votre réservation</h2>
+                <h2 ref={focusStep} tabIndex={-1} className="text-xl font-cinzel font-bold text-foreground text-center scroll-mt-24">Vérifiez votre réservation</h2>
                 <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.15 }} className="bg-card rounded-lg border border-border p-8 shadow-card max-w-lg mx-auto space-y-6">
                   <div className="space-y-4">
                     {[
                       { label: "Service", value: selectedService.name },
                       { label: "Date", value: format(selectedDate, "EEEE d MMMM yyyy", { locale: fr }), capitalize: true },
-                      { label: "Heure", value: selectedTime },
+                      { label: "Heure de début", value: selectedSlot },
+                      { label: "Heure de fin", value: bookingEnd(selectedSlot, selectedService.duration_minutes) },
                       { label: "Durée", value: `${selectedService.duration_minutes} min` },
                     ].map((item, i) => (
                       <motion.div key={item.label} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + i * 0.08 }} className="flex items-center justify-between py-3 border-b border-border">
@@ -161,10 +179,10 @@ const RdvPage = () => {
                     </motion.div>
                   </div>
                   <MagneticButton>
-                    <Button variant="gold" size="lg" className="w-full" disabled={confirmed} onClick={() => setConfirmed(true)}>Confirmer le créneau fictif</Button>
+                    <Button variant="gold" size="lg" className="w-full" aria-disabled={confirmed} onClick={() => { if (!confirmed) setConfirmed(true); }}>Confirmer le créneau fictif</Button>
                   </MagneticButton>
                   <p role="status" className="text-sm text-center text-muted-foreground">{confirmed ? "Réservation de démonstration confirmée." : "Ce créneau est fictif et aucune demande ne sera envoyée."}</p>
-                  <Button variant="ghost" onClick={() => { setConfirmed(false); setStep(2); }} className="w-full text-sm">← Modifier la date/heure</Button>
+                  <Button variant="ghost" onClick={() => showStep(2)} className="w-full text-sm">← Modifier la date/heure</Button>
                 </motion.div>
               </motion.div>
             )}
@@ -204,6 +222,7 @@ const RdvPage = () => {
       </div>
       <SiteFooter />
     </PageTransition>
+    </MotionConfig>
   );
 };
 

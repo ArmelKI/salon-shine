@@ -1,73 +1,32 @@
-# Welcome to your Lovable project
+# Salon Shine · Démo de réservation
 
-## Project info
+Salon Shine est une vitrine de salon fictif issue d’un prototype Lovable. Cette branche isole la réservation publique. On y choisit une prestation, un jour et une heure, puis on peut modifier ou confirmer le créneau dans le navigateur. Les services, les tarifs et les horaires sont fictifs.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+[Ouvrir la démonstration](https://armelki.github.io/Mon_Portfolio/salon-shine/#/rdv)
 
-## How can I edit this code?
+## Rejouer le cas du tressage
 
-There are several ways of editing your application.
+1. Choisir **Tressage Box Braids**, une prestation de quatre heures.
+2. Sélectionner un dimanche. Le dernier départ est 14 h, puisque le salon ferme à 18 h.
+3. Confirmer le créneau, puis modifier le jour. Un lundi, le tressage peut commencer à 16 h et se terminer à 20 h.
 
-**Use Lovable**
+La confirmation vit dans l’état de l’onglet. La recette ne demande aucun compte ni numéro de téléphone. Les heures illustrent le calcul de durée et de fermeture pour des journées types.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Lancer le projet
 
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+La recette utilise Node.js 20 et npm. Exécuter les commandes depuis la branche `codex/demo-salon-portfolio`.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+npm ci
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Ouvrir la route `/#/rdv` sur l’adresse locale affichée par Vite.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```sh
+npm test
+npx tsc --noEmit -p tsconfig.app.json
+npm run build -- --base /Mon_Portfolio/salon-shine/
+```
 
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+`src/lib/booking-schedule.ts` calcule les débuts proposés et l’heure de fin. `src/lib/seed-data.ts` définit le salon et les prestations de démonstration. `src/pages/RdvPage.tsx` gère les étapes et la confirmation locale. Les tests couvrent la fermeture exacte et l’effet du jour et de la durée.
